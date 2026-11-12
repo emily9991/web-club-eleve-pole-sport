@@ -1,8 +1,9 @@
 <?php
 
+use App\Http\Controllers\InicioController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'inicio')->name('inicio');
+Route::get('/', InicioController::class)->name('inicio');
 Route::view('/atletas', 'atletas')->name('atletas');
 Route::view('/eventos', 'eventos')->name('eventos');
 Route::view('/galeria', 'galeria')->name('galeria');

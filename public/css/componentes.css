@@ -45,3 +45,5 @@ a.card-atleta:focus-visible{outline:3px solid var(--color-acento);outline-offset
   color:var(--color-texto-oscuro);
   border:2px solid var(--color-acento)
 }
+/* Recuadro de reemplazo cuando una atleta aún no tiene foto */
+.card-atleta__foto--vacia { display: block; background: #2a2a35; }
