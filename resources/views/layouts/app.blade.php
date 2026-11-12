@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@yield('titulo', 'Club Elevé | Pole Sport Colombia')</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Orden importa: variables primero -->
+  <link href="{{ asset('css/variables.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/estilos.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/componentes.css') }}" rel="stylesheet">
+  @stack('estilos')
+</head>
+<body>
+
+  @include('partials.encabezado')
+
+  <main id="contenido">
+    @yield('contenido')
+  </main>
+
+  <footer class="footer">
+    <p class="footer__texto">&copy; {{ date('Y') }} Club Elevé · Pole Sport Colombia</p>
+  </footer>
+
+  @include('partials.nav-inferior')
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ asset('js/main.js') }}"></script>
+  @stack('scripts')
+</body>
+</html>
