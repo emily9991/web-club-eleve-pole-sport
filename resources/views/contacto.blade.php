@@ -63,3 +63,7 @@
 @push('scripts')
   <script src="{{ asset('js/validaciones.js') }}"></script>
 @endpush
+
+@push('estilos')
+  <link href="{{ asset('css/contacto.css') }}" rel="stylesheet">
+@endpush
