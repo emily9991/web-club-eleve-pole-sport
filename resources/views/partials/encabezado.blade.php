@@ -1,6 +1,6 @@
 <header class="encabezado">
   <a class="encabezado__logo" href="{{ route('inicio') }}" aria-label="Club Elevé, ir al inicio">
-    <img src="{{ asset('img/general/Logo_Eleve.png') }}" alt="Club Elevé" class="encabezado__logo-img">
+    <img src="{{ asset('img/general/Logo_Eleve.webp') }}" alt="Club Elevé" class="encabezado__logo-img" width="223" height="112">
   </a>
 
   <a class="encabezado__icono" href="{{ route('eventos') }}" aria-label="Ver próximos eventos">
