@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AtletaController;
+use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\EventoController;
 use App\Http\Controllers\GaleriaController;
 use App\Http\Controllers\InicioController;
@@ -11,4 +12,7 @@ Route::get('/atletas', [AtletaController::class, 'index'])->name('atletas');
 Route::get('/atletas/{atleta:slug}', [AtletaController::class, 'show'])->name('atleta');
 Route::get('/eventos', EventoController::class)->name('eventos');
 Route::get('/galeria', GaleriaController::class)->name('galeria');
-Route::view('/contacto', 'contacto')->name('contacto');
+Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto');
+Route::post('/contacto', [ContactoController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contacto.enviar');

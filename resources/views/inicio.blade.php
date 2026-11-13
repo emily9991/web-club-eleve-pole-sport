@@ -8,7 +8,7 @@
   <div class="hero__contenido">
     <p class="hero__etiqueta">Club oficial de Pole Sport Colombia</p>
     <h1 class="hero__titulo">
-      Elevá tu fuerza,
+      Eleva tu fuerza,
       <span class="hero__titulo-acento">supera tus límites</span>
     </h1>
     <p class="hero__subtitulo">
