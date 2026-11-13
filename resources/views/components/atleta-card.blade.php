@@ -1,6 +1,6 @@
 @props(['atleta', 'detalle' => false])
 
-<div class="card-atleta" data-categoria="{{ $atleta->categoria }}">
+<a href="{{ route('atleta', $atleta->slug) }}" class="card-atleta" data-categoria="{{ $atleta->categoria }}" aria-label="Ver perfil de {{ $atleta->nombre }}">
   @if ($atleta->foto_portada)
     <img src="{{ asset('storage/' . $atleta->foto_portada) }}"
          alt="{{ $atleta->nombre }}, atleta de pole sport"
@@ -18,4 +18,4 @@
     <h3 class="card-atleta__nombre">{{ $atleta->nombre }}</h3>
     <span class="card-atleta__badge">{{ $atleta->estado }}</span>
   @endif
-</div>
+</a>

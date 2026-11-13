@@ -12,4 +12,11 @@ class AtletaController extends Controller
             'atletas' => Atleta::orderBy('nombre')->get(),
         ]);
     }
+
+    public function show(Atleta $atleta)
+    {
+        $atleta->load(['fotos' => fn ($q) => $q->orderBy('orden')]);
+
+        return view('perfil-atleta', ['atleta' => $atleta]);
+    }
 }

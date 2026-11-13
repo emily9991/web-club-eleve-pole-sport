@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', InicioController::class)->name('inicio');
 Route::get('/atletas', [AtletaController::class, 'index'])->name('atletas');
+Route::get('/atletas/{atleta:slug}', [AtletaController::class, 'show'])->name('atleta');
 Route::view('/eventos', 'eventos')->name('eventos');
 Route::view('/galeria', 'galeria')->name('galeria');
 Route::view('/contacto', 'contacto')->name('contacto');
