@@ -11,10 +11,7 @@
       Eleva tu fuerza,
       <span class="hero__titulo-acento">supera tus límites</span>
     </h1>
-    <p class="hero__subtitulo">
-      La comunidad de atletas de pole sport de alto rendimiento en Colombia.
-      Disciplina aérea, técnica y potencia.
-    </p>
+    <p class="hero__propuesta">Entrena, compite y crece con la comunidad de pole sport de alto rendimiento en Colombia.</p>
     <div class="hero__botones">
       <a href="{{ route('atletas') }}" class="hero__cta">
         VER ATLETAS
@@ -28,20 +25,7 @@
   </div>
 
   <!-- STATS -->
-  <section class="stats" aria-label="El club en cifras">
-    <div class="stats__item">
-      <span class="stats__numero">50+</span>
-      <span class="stats__label">Atletas</span>
-    </div>
-    <div class="stats__item">
-      <span class="stats__numero">5</span>
-      <span class="stats__label">Años</span>
-    </div>
-    <div class="stats__item">
-      <span class="stats__numero">20+</span>
-      <span class="stats__label">Eventos</span>
-    </div>
-  </section>
+  @include('partials.indicadores')
 
   <!-- ATLETAS DESTACADOS -->
   <section class="atletas-preview">

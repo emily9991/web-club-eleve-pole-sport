@@ -62,3 +62,18 @@ a.card-atleta:focus-visible{outline:3px solid var(--color-acento);outline-offset
   box-shadow:0 4px 12px rgba(0,0,0,.4); z-index:50;
 }
 .whatsapp-flotante:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
+
+.hero__propuesta{
+  font-family:var(--fuente-titulo); font-weight:600;
+  font-size:1.125rem; color:var(--texto); max-width:36rem;
+  margin:0 0 var(--esp-1);
+}
+
+section.stats{
+  display:grid; grid-template-columns:repeat(2,1fr);
+  gap:var(--esp-3) var(--esp-2); padding:var(--esp-3) var(--esp-2);
+}
+section.stats .stats__item{ border:0; text-align:center; }
+@media (min-width:768px){
+  section.stats{ grid-template-columns:repeat(4,1fr); }
+}
