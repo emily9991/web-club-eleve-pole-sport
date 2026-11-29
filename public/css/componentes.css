@@ -228,3 +228,7 @@ a.menu-tarjeta:focus-visible{ outline:3px solid var(--teal-texto); outline-offse
   font-size:.625rem; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--texto-suave);
 }
 .menu-tarjeta--pendiente{ opacity:.85; }
+
+/* ===== Pie de página ===== */
+.footer{ padding:var(--esp-4) var(--esp-2) var(--esp-3); text-align:center; border-top:1px solid var(--borde); margin-top:var(--esp-4); }
+.footer__texto{ margin:0; font-size:.75rem; color:var(--texto-suave); }
