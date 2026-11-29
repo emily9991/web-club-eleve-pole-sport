@@ -14,9 +14,9 @@ class ClubSeeder extends Seeder
         // Datos FICTICIOS para desarrollo. No cargar personas reales
         // hasta contar con la autorización escrita del club.
         $atletas = [
-            ['Valentina Gómez', 'elite', 'Pole Sport Élite - Campeona Nal.', 'Medalla de Oro Nal. 2024', true],
-            ['Camila Restrepo', 'elite', 'Pole Art & Flexibilidad Avanzada', 'Master Flexibilidad e Inversiones', true],
-            ['Daniela Morales', 'instructores', 'Pole Fitness & Acondicionamiento', 'Fuerza Calisténica & Core', true],
+            ['Valentina Gómez', 'elite-senior', 'Pole Sport Élite - Campeona Nal.', 'Medalla de Oro Nal. 2024', true],
+            ['Camila Restrepo', 'pole-art', 'Pole Art & Flexibilidad Avanzada', 'Master Flexibilidad e Inversiones', true],
+            ['Daniela Morales', 'fuerza-estatica', 'Pole Fitness & Acondicionamiento', 'Fuerza Calisténica & Core', true],
         ];
 
         foreach ($atletas as [$nombre, $categoria, $descripcion, $logro, $destacado]) {
@@ -36,9 +36,9 @@ class ClubSeeder extends Seeder
             );
         }
 
-        Atleta::where("slug", "valentina-gomez")->update(["puntaje" => 980, "posicion" => 1]);
-        Atleta::where("slug", "camila-restrepo")->update(["puntaje" => 940, "posicion" => 2]);
-        Atleta::where("slug", "daniela-morales")->update(["puntaje" => 890, "posicion" => 3]);
+        Atleta::where("slug", "valentina-gomez")->update(["puntaje" => 64.82, "posicion" => 1, "medalla" => "Oro 2024", "cita" => "Cada entrenamiento es una oportunidad para superar mi propio límite."]);
+        Atleta::where("slug", "camila-restrepo")->update(["puntaje" => 61.15, "posicion" => 2, "medalla" => "Plata 2024", "cita" => "La flexibilidad también se entrena con paciencia y constancia."]);
+        Atleta::where("slug", "daniela-morales")->update(["puntaje" => 59.80, "posicion" => 3, "medalla" => "Bronce 2024", "cita" => "Un cuerpo fuerte nace de rutinas simples repetidas cada día."]);
 
         $eventos = [
             ['Campeonato Nacional Pole Sport', 'Categorías Profesional, Élite y Amateur.', 'Nacional', 60, 62, 'Medellín, Antioquia'],

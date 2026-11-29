@@ -10,4 +10,11 @@ return [
         ['numero' => '20+',  'etiqueta' => 'Barras certificadas'],
         ['numero' => '100+', 'etiqueta' => 'Miembros activos'],
     ],
+
+    'categorias' => [
+        'elite-senior'    => 'Élite Senior',
+        'pole-art'        => 'Pole Art & Coreografía',
+        'fuerza-estatica' => 'Fuerza Estática',
+        'juvenil'         => 'Juvenil Promesas',
+    ],
 ];

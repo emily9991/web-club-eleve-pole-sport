@@ -95,3 +95,84 @@ section.stats .stats__item{ border:0; text-align:center; }
 .cuadro-honor__puntaje{ font-family:var(--fuente-titulo); font-weight:700; font-size:1.25rem; }
 .cuadro-honor__puntaje small{ font-size:.7rem; color:var(--texto-suave); }
 .cuadro-honor__ver-todas{ display:inline-block; margin-top:var(--esp-2); color:var(--teal-texto); }
+
+.card-atleta[hidden]{ display:none; }
+.atletas__kicker{ font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-texto); margin:0; }
+.atletas__buscador{ margin:var(--esp-2) 0; }
+.atletas__buscar{
+  width:100%; padding:.75rem 1rem; border-radius:var(--radio);
+  background:var(--bg-card); border:1px solid var(--borde-input); color:var(--texto);
+}
+.atletas__buscar::placeholder{ color:var(--texto-suave); opacity:1; }
+.atletas__buscar:focus-visible{ outline:3px solid var(--teal-texto); outline-offset:2px; }
+.card-atleta__posicion{ font-size:.75rem; font-weight:700; text-transform:uppercase; color:var(--teal-texto); }
+.card-atleta__puntaje{ font-family:var(--fuente-titulo); font-weight:700; }
+.card-atleta__ver{ margin-top:var(--esp-1); color:var(--teal-texto); font-weight:600; }
+
+.card-atleta{ display:flex; flex-direction:column; gap:var(--esp-1); padding-bottom:var(--esp-2); text-decoration:none; color:var(--texto); }
+.card-atleta > :not(.card-atleta__foto){ margin-inline:var(--esp-2); align-self:flex-start; }
+.card-atleta__nombre, .card-atleta__descripcion{ margin-block:0; }
+.card-atleta__ver{ margin-top:auto; }
+
+.atletas__filtro--activo{
+  background:var(--teal-relleno); border-color:var(--teal-relleno);
+  color:#fff; text-decoration:none;
+}
+
+/* ===== Atletas · versión prototipo ===== */
+.atletas__kicker{ display:flex; align-items:center; gap:8px; font-family:var(--fuente-titulo); font-weight:700; font-size:.75rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--teal-texto); margin:0; }
+.atletas__kicker-punto{ width:8px; height:8px; border-radius:50%; background:var(--teal-texto); }
+.atletas .atletas__titulo{ font-family:var(--fuente-titulo); font-weight:900; font-size:1.5rem; letter-spacing:-.6px; text-transform:uppercase; color:var(--texto); margin:6px 0; }
+.atletas .atletas__subtitulo{ font-size:.875rem; line-height:1.65; color:var(--texto-suave); margin:0 0 var(--esp-2); }
+
+.atletas__buscador{ position:relative; }
+.atletas__lupa{ position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--teal-texto); pointer-events:none; }
+.atletas .atletas__buscar{ padding:12px 16px 13px 40px; background:var(--bg-card-alt); border:1px solid var(--borde-input); font-size:.875rem; }
+
+.atletas .atletas__filtros{ display:flex; flex-wrap:nowrap; gap:8px; overflow-x:auto; padding:4px 0 8px; margin-bottom:var(--esp-2); }
+.atletas .atletas__filtro{
+  flex:none; padding:8px 16px; border-radius:999px; font-size:.75rem; font-weight:500;
+  background:var(--bg-card); border:1px solid var(--borde); color:var(--texto-suave);
+}
+.atletas .atletas__filtro--activo{ background:var(--teal-relleno); border-color:var(--teal-texto); color:#fff; font-weight:600; text-decoration:none; }
+
+.atletas .atletas__grid{ display:grid; grid-template-columns:1fr; gap:24px; }
+@media (min-width:768px){ .atletas .atletas__grid{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1100px){ .atletas .atletas__grid{ grid-template-columns:repeat(3,1fr); } }
+
+.atletas .card-atleta{
+  display:flex; flex-direction:column; gap:15px; padding:16px;
+  background:var(--bg-card-alt); border:1px solid var(--borde); border-radius:16px;
+  box-shadow:0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1);
+  color:var(--texto); text-decoration:none;
+}
+.atletas .card-atleta[hidden]{ display:none; }
+.atletas .card-atleta > *{ margin-inline:0; align-self:stretch; }
+.atletas .card-atleta:focus-visible{ outline:3px solid var(--teal-texto); outline-offset:3px; }
+
+.card-atleta__media{ position:relative; height:288px; border-radius:12px; overflow:hidden; background:var(--bg-chip); }
+.card-atleta__media .card-atleta__foto{ width:100%; height:100%; object-fit:cover; display:block; }
+.card-atleta__media::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(20,38,38,.8) 0%, rgba(20,38,38,0) 50%, rgba(0,0,0,.2) 100%); pointer-events:none; }
+.card-atleta__posicion{ position:absolute; top:12px; left:12px; z-index:2; padding:4px 10px; border-radius:6px; background:var(--naranja); color:var(--texto-sobre-naranja); font-family:var(--fuente-titulo); font-weight:800; font-size:.6875rem; }
+.card-atleta__pie-imagen{ position:absolute; left:12px; right:12px; bottom:12px; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.card-atleta__categoria{ display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(11,27,26,.85); border:1px solid var(--borde); font-size:.625rem; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--texto); }
+.card-atleta__punto{ width:6px; height:6px; border-radius:50%; background:var(--teal-texto); flex:none; }
+.card-atleta__medalla{ padding:2px 8px; border-radius:4px; background:rgba(11,27,26,.85); border:1px solid var(--borde); font-family:var(--fuente-titulo); font-weight:700; font-size:.6875rem; color:var(--naranja); white-space:nowrap; }
+
+.card-atleta__cuerpo{ display:flex; flex-direction:column; gap:12px; }
+.atletas .card-atleta__nombre{ font-family:var(--fuente-titulo); font-weight:700; font-size:1.25rem; line-height:1.4; margin:0; color:var(--texto); }
+.atletas .card-atleta__descripcion{ font-size:.75rem; font-weight:600; letter-spacing:.6px; text-transform:uppercase; color:var(--teal-texto); margin:-10px 0 0; }
+.card-atleta__cita{ margin:0; padding:2px 0 2px 12px; border-left:2px solid var(--teal-texto); font-style:italic; font-size:.75rem; line-height:1.67; color:rgba(234,242,240,.9); }
+.card-atleta__datos{ display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:8px; border-top:1px solid var(--borde); font-size:.75rem; }
+.card-atleta__puntaje-label{ color:var(--texto-suave); }
+.card-atleta__puntaje-label strong{ margin-left:6px; font-family:var(--fuente-titulo); font-size:.875rem; color:var(--naranja); }
+.card-atleta__estado{ font-weight:500; color:var(--verde); }
+.atletas .card-atleta__ver{
+  display:flex; justify-content:center; align-items:center; gap:8px; padding:10px 16px;
+  border:1px solid var(--teal-texto); border-radius:12px; margin-top:0;
+  font-family:var(--fuente-titulo); font-weight:700; font-size:.75rem; letter-spacing:.6px; color:var(--teal-texto);
+}
+
+.atletas .card-atleta .card-atleta__nombre{ margin:0; padding:0; }
+.atletas .atletas__filtros{ scrollbar-width:none; }
+.atletas .atletas__filtros::-webkit-scrollbar{ display:none; }

@@ -11,7 +11,7 @@ class Atleta extends Model
 
     protected $fillable = [
         'nombre', 'slug', 'categoria', 'estado', 'descripcion', 'logro',
-        'biografia', 'foto_portada', 'destacado', 'puntaje', 'posicion',
+        'biografia', 'foto_portada', 'destacado', 'puntaje', 'posicion', 'cita', 'medalla',
         'competencias', 'videos', 'redes',
     ];
 

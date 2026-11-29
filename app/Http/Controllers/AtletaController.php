@@ -9,7 +9,7 @@ class AtletaController extends Controller
     public function index()
     {
         return view('atletas', [
-            'atletas' => Atleta::orderBy('nombre')->get(),
+            'atletas' => Atleta::orderByDesc('puntaje')->orderBy('nombre')->get(),
         ]);
     }
 

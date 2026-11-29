@@ -18,7 +18,7 @@
             <span class="cuadro-honor__logro">{{ $atleta->logro }}</span>
           </span>
           @if ($atleta->puntaje)
-            <span class="cuadro-honor__puntaje">{{ $atleta->puntaje }} <small>pts</small></span>
+            <span class="cuadro-honor__puntaje">{{ number_format($atleta->puntaje, 2, ',', '.') }} <small>pts</small></span>
           @endif
         </a>
       </li>
