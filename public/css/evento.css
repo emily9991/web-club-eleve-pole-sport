@@ -1,0 +1,15 @@
+.evento { padding: 1.5rem 1rem 6rem; max-width: 800px; margin: 0 auto; }
+.evento__volver { display: inline-block; margin-bottom: 1rem; color: #48D1CC; }
+.evento__tipo { color: #48D1CC; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
+.evento__titulo { margin: 0.25rem 0 0.75rem; }
+.evento__estado { display: inline-block; padding: 0.35rem 0.75rem; border-radius: 999px; font-weight: 700; }
+.evento__estado--abierto { background: #142626; border: 2px solid #3CB371; }
+.evento__estado--cerrado { background: #142626; border: 2px solid #FF8C00; }
+.evento__meta { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.5rem; }
+.evento__seccion { margin-top: 2rem; }
+.evento__subtitulo { margin-bottom: 0.75rem; }
+.evento__lista { padding-left: 1.25rem; }
+.evento__fotos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.evento__fotos img { width: 100%; height: auto; border-radius: 12px; }
+.evento__boton { display: inline-block; padding: 0.9rem 1.5rem; background: #FF8C00; color: #071716; font-weight: 800; border-radius: 12px; text-decoration: none; text-transform: uppercase; }
+.card-evento__enlace { display: inline-block; margin-top: 0.75rem; color: #48D1CC; font-weight: 700; }
