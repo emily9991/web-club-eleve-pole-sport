@@ -29,7 +29,7 @@ class Evento extends Model
 
     public function fotos(): HasMany
     {
-        return $this->hasMany(EventoFoto::class)->orderBy('orden');
+        return $this->hasMany(GaleriaFoto::class)->orderByDesc('destacada')->orderBy('id');
     }
 
     public function scopeProximos(Builder $query): Builder

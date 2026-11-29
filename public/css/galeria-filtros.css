@@ -5,3 +5,6 @@
 .galeria__item--destacada { grid-column: span 2; }
 .galeria__mas { text-align: center; margin: 1.5rem 0; }
 .galeria__boton-mas { display: inline-block; padding: 0.8rem 1.5rem; background: #FF8C00; color: #071716; font-weight: 800; border-radius: 12px; text-decoration: none; text-transform: uppercase; }
+
+/* Forzar flujo vertical: título, subtítulo, filtros, estado y cuadrícula */
+.galeria { display: block; }
