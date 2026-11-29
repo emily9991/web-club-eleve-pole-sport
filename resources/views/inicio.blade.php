@@ -28,28 +28,7 @@
   @include('partials.indicadores')
 
   <!-- ATLETAS DESTACADOS -->
-  <section class="atletas-preview">
-    <h2 class="atletas-preview__titulo">Atletas destacados</h2>
-    <div class="atletas-preview__carrusel">
-      @forelse ($atletas as $atleta)
-        <div class="card-atleta">
-          @if ($atleta->foto_portada)
-            <img src="{{ asset('storage/' . $atleta->foto_portada) }}"
-                 alt="{{ $atleta->nombre }}, atleta de pole sport"
-                 class="card-atleta__foto" loading="lazy">
-          @else
-            <div class="card-atleta__foto card-atleta__foto--vacia" role="img"
-                 aria-label="{{ $atleta->nombre }}, foto pendiente"></div>
-          @endif
-          <h3 class="card-atleta__nombre">{{ $atleta->nombre }}</h3>
-          <span class="card-atleta__badge">{{ $atleta->estado }}</span>
-        </div>
-      @empty
-        <p class="atletas-preview__vacio">Pronto publicaremos a nuestros atletas destacados.</p>
-      @endforelse
-    </div>
-    <a href="{{ route('atletas') }}" class="atletas-preview__link">Ver todos los atletas</a>
-  </section>
+  @include('partials.cuadro-honor')
 
   <!-- EVENTOS -->
   <section class="eventos-preview">

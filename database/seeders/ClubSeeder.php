@@ -36,6 +36,10 @@ class ClubSeeder extends Seeder
             );
         }
 
+        Atleta::where("slug", "valentina-gomez")->update(["puntaje" => 980, "posicion" => 1]);
+        Atleta::where("slug", "camila-restrepo")->update(["puntaje" => 940, "posicion" => 2]);
+        Atleta::where("slug", "daniela-morales")->update(["puntaje" => 890, "posicion" => 3]);
+
         $eventos = [
             ['Campeonato Nacional Pole Sport', 'Categorías Profesional, Élite y Amateur.', 'Nacional', 60, 62, 'Medellín, Antioquia'],
             ['Workshop Internacional: Dynamic Tricks', 'Transiciones de poder y caídas seguras.', 'Masterclass', 100, null, 'Bogotá D.C.'],

@@ -77,3 +77,21 @@ section.stats .stats__item{ border:0; text-align:center; }
 @media (min-width:768px){
   section.stats{ grid-template-columns:repeat(4,1fr); }
 }
+
+.cuadro-honor{ padding:var(--esp-3) var(--esp-2); }
+.cuadro-honor__titulo{ font-family:var(--fuente-titulo); font-size:1.5rem; margin:0 0 var(--esp-2); }
+.cuadro-honor__lista{ list-style:none; margin:0; padding:0; display:grid; gap:var(--esp-2); }
+.cuadro-honor__enlace{
+  display:flex; align-items:center; gap:var(--esp-2);
+  background:var(--bg-card); border:1px solid var(--borde); border-radius:var(--radio);
+  padding:var(--esp-2); color:var(--texto); text-decoration:none;
+}
+.cuadro-honor__enlace:focus-visible{ outline:3px solid var(--teal-texto); outline-offset:3px; }
+.cuadro-honor__foto{ width:72px; height:72px; border-radius:50%; object-fit:cover; flex:none; background:var(--bg-chip); }
+.cuadro-honor__datos{ display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; }
+.cuadro-honor__posicion{ font-size:.75rem; font-weight:700; text-transform:uppercase; color:var(--teal-texto); }
+.cuadro-honor__nombre{ font-family:var(--fuente-titulo); font-weight:700; }
+.cuadro-honor__logro{ font-size:.875rem; color:var(--texto-suave); }
+.cuadro-honor__puntaje{ font-family:var(--fuente-titulo); font-weight:700; font-size:1.25rem; }
+.cuadro-honor__puntaje small{ font-size:.7rem; color:var(--texto-suave); }
+.cuadro-honor__ver-todas{ display:inline-block; margin-top:var(--esp-2); color:var(--teal-texto); }
