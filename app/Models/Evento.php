@@ -5,14 +5,16 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Evento extends Model
 {
     protected $table = 'eventos';
 
     protected $fillable = [
-        'nombre', 'descripcion', 'tipo', 'fecha_inicio', 'fecha_fin',
-        'lugar', 'inscripciones_abiertas',
+        'nombre', 'slug', 'descripcion', 'convocatoria', 'categorias',
+        'requisitos', 'reglamento', 'tipo', 'fecha_inicio', 'fecha_fin',
+        'lugar', 'inscripciones_abiertas', 'enlace_inscripcion',
     ];
 
     protected function casts(): array
@@ -21,7 +23,13 @@ class Evento extends Model
             'fecha_inicio'           => 'date',
             'fecha_fin'              => 'date',
             'inscripciones_abiertas' => 'boolean',
+            'categorias'             => 'array',
         ];
+    }
+
+    public function fotos(): HasMany
+    {
+        return $this->hasMany(EventoFoto::class)->orderBy('orden');
     }
 
     public function scopeProximos(Builder $query): Builder

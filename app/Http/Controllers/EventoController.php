@@ -12,4 +12,11 @@ class EventoController extends Controller
             'eventos' => Evento::proximos()->get(),
         ]);
     }
+
+    public function show(Evento $evento)
+    {
+        $evento->load('fotos');
+
+        return view('evento', ['evento' => $evento]);
+    }
 }

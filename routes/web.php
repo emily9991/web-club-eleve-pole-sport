@@ -20,3 +20,5 @@ Route::post('/contacto', [ContactoController::class, 'store'])
 Route::view('/menu', 'menu')->name('menu');
 
 Route::view('/acceso', 'acceso')->name('acceso');
+
+Route::get('/eventos/{evento:slug}', [EventoController::class, 'show'])->name('evento');

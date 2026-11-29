@@ -25,4 +25,9 @@
       {{ $evento->lugar }}
     </span>
   </div>
+
+  @if ($evento->slug)
+    <a class="card-evento__enlace" href="{{ route('evento', $evento) }}"
+       aria-label="Ver convocatoria de {{ $evento->nombre }}">Ver convocatoria</a>
+  @endif
 </div>
