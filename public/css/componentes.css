@@ -176,3 +176,29 @@ section.stats .stats__item{ border:0; text-align:center; }
 .atletas .card-atleta .card-atleta__nombre{ margin:0; padding:0; }
 .atletas .atletas__filtros{ scrollbar-width:none; }
 .atletas .atletas__filtros::-webkit-scrollbar{ display:none; }
+
+/* ===== Barra inferior: píldora flotante ===== */
+body{ padding-bottom:110px; }
+.nav-inferior{
+  position:fixed; left:50%; bottom:16px; transform:translateX(-50%);
+  width:calc(100% - 24px); max-width:520px; z-index:40;
+  display:flex; align-items:stretch; gap:0; padding:6px;
+  background:var(--bg-header); border:1px solid var(--borde); border-radius:999px;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+.nav-inferior__item{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  padding:10px 0; border:0; border-radius:999px; background:transparent;
+  color:#AFC9C4; font-size:.625rem; font-weight:500; text-decoration:none;
+}
+.nav-inferior__item::before, .nav-inferior__item::after{ display:none; }
+.nav-inferior__item i{ font-size:1.25rem; line-height:1; }
+.nav-inferior__item--activo{ background:var(--teal-relleno); color:#fff; border:0; }
+.nav-inferior__item--activo .nav-inferior__texto{ text-decoration:none; }
+.nav-inferior__item:focus-visible{ outline:3px solid var(--teal-texto); outline-offset:2px; }
+
+.whatsapp-flotante{ bottom:104px; }
+
+/* ===== Cabecera ===== */
+.encabezado{ background:var(--bg-header); }
+.encabezado__icono{ background:var(--bg-card-alt); border:1px solid var(--borde); color:var(--texto); }
