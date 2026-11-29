@@ -28,9 +28,6 @@ class ClubSeeder extends Seeder
                     'descripcion'  => $descripcion,
                     'logro'        => $logro,
                     'destacado'    => $destacado,
-                    'competencias' => [
-                        ['nombre' => 'Torneo de ejemplo', 'anio' => 2025, 'puesto' => 1],
-                    ],
                     'redes'        => ['instagram' => null],
                 ]
             );

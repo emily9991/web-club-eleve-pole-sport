@@ -11,22 +11,30 @@ class Atleta extends Model
 
     protected $fillable = [
         'nombre', 'slug', 'categoria', 'estado', 'descripcion', 'logro',
-        'biografia', 'foto_portada', 'destacado', 'puntaje', 'posicion', 'cita', 'medalla',
+        'biografia', 'foto_portada', 'destacado', 'puntaje', 'posicion',
+        'cita', 'medalla', 'especialidades', 'anio_inicio',
         'competencias', 'videos', 'redes',
     ];
 
     protected function casts(): array
     {
         return [
-            'destacado'    => 'boolean',
-            'competencias' => 'array',
-            'videos'       => 'array',
-            'redes'        => 'array',
+            'destacado'      => 'boolean',
+            'especialidades' => 'array',
+            'competencias'   => 'array',
+            'videos'         => 'array',
+            'redes'          => 'array',
         ];
     }
 
     public function fotos(): HasMany
     {
         return $this->hasMany(AtletaFoto::class)->orderBy('orden');
+    }
+
+    // Años de experiencia calculados desde el año de inicio (null si no hay dato).
+    public function getAniosExperienciaAttribute(): ?int
+    {
+        return $this->anio_inicio ? max(0, now()->year - $this->anio_inicio) : null;
     }
 }
