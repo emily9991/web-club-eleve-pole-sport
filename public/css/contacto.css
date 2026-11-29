@@ -89,3 +89,31 @@
   margin: var(--esp-1) 0 0;
   padding-left: var(--esp-2);
 }
+
+/* Casilla de consentimiento: casilla a la izquierda, texto al lado */
+.contacto__campo--check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.contacto__campo--check input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.15rem 0 0;
+  accent-color: #007D7B;
+}
+
+.contacto__campo--check .contacto__label {
+  flex: 1 1 0;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.contacto__campo--check .contacto__error {
+  flex-basis: 100%;
+  margin: 0;
+}
