@@ -3,10 +3,12 @@ const form = document.querySelector('.contacto__form');
 form.addEventListener('submit', (e) => {
   const nombre = document.getElementById('nombre');
   const email = document.getElementById('email');
+  const tipo = document.getElementById('tipo_consulta');
   const mensaje = document.getElementById('mensaje');
+  const consentimiento = document.getElementById('consentimiento');
   let valido = true;
 
-  [nombre, email, mensaje].forEach(campo => campo.setCustomValidity(''));
+  [nombre, email, tipo, mensaje, consentimiento].forEach(campo => campo.setCustomValidity(''));
 
   if (!nombre.value.trim()) {
     nombre.setCustomValidity('El nombre es obligatorio.');
@@ -16,8 +18,16 @@ form.addEventListener('submit', (e) => {
     email.setCustomValidity('Ingresa un correo electrónico válido.');
     valido = false;
   }
-  if (!mensaje.value.trim()) {
-    mensaje.setCustomValidity('El mensaje no puede estar vacío.');
+  if (!tipo.value) {
+    tipo.setCustomValidity('Elige el tipo de consulta.');
+    valido = false;
+  }
+  if (mensaje.value.trim().length < 10) {
+    mensaje.setCustomValidity('El mensaje es muy corto (mínimo 10 caracteres).');
+    valido = false;
+  }
+  if (!consentimiento.checked) {
+    consentimiento.setCustomValidity('Debes aceptar el tratamiento de tus datos personales.');
     valido = false;
   }
 

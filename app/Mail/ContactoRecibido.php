@@ -18,12 +18,24 @@ class ContactoRecibido extends Mailable
     {
         return new Envelope(
             replyTo: [new Address($this->contacto->email, $this->contacto->nombre)],
-            subject: 'Nuevo mensaje de contacto: ' . $this->contacto->nombre,
+            subject: 'Nueva consulta (' . $this->tipoConsulta() . '): ' . $this->contacto->nombre,
         );
     }
 
     public function content(): Content
     {
-        return new Content(text: 'emails.contacto');
+        return new Content(
+            text: 'emails.contacto',
+            with: [
+                'tipoConsulta' => $this->tipoConsulta(),
+                'sedeNombre'   => config('club.sedes.' . $this->contacto->sede),
+            ],
+        );
+    }
+
+    private function tipoConsulta(): string
+    {
+        return config('club.tipos_consulta.' . $this->contacto->tipo_consulta)
+            ?? $this->contacto->tipo_consulta;
     }
 }
