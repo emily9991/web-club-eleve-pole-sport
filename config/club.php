@@ -17,4 +17,18 @@ return [
         'fuerza-estatica' => 'Fuerza Estática',
         'juvenil'         => 'Juvenil Promesas',
     ],
+
+    'tipos_consulta' => [
+        'general'   => 'Información general',
+        'afiliacion' => 'Afiliación',
+        'eventos'   => 'Eventos',
+        'alianzas'  => 'Alianzas y prensa',
+        'otro'      => 'Otro',
+    ],
+
+    // SEDES: llenar con los datos reales del club (clave => nombre y ciudad).
+    // Mientras esté vacío, el formulario no mostrará el selector de sede.
+    'sedes' => [
+        // 'clave-sede' => 'Nombre de la sede, Ciudad',
+    ],
 ];

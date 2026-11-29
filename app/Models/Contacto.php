@@ -8,10 +8,16 @@ class Contacto extends Model
 {
     protected $table = 'contactos';
 
-    protected $fillable = ['nombre', 'email', 'telefono', 'mensaje', 'enviado_correo'];
+    protected $fillable = [
+        'nombre', 'email', 'telefono', 'tipo_consulta', 'sede',
+        'asunto', 'mensaje', 'consentimiento', 'enviado_correo',
+    ];
 
     protected function casts(): array
     {
-        return ['enviado_correo' => 'boolean'];
+        return [
+            'consentimiento' => 'boolean',
+            'enviado_correo' => 'boolean',
+        ];
     }
 }
