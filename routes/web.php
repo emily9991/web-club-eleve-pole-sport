@@ -16,3 +16,5 @@ Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto')
 Route::post('/contacto', [ContactoController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('contacto.enviar');
+
+Route::view('/menu', 'menu')->name('menu');

@@ -1,16 +1,17 @@
 @php
   $items = [
-    'inicio'   => ['bi-house-door', 'Inicio'],
-    'atletas'  => ['bi-person-arms-up', 'Atletas'],
-    'eventos'  => ['bi-calendar-event', 'Eventos'],
-    'galeria'  => ['bi-images', 'Galería'],
-    'contacto' => ['bi-envelope', 'Contacto'],
+    'inicio'   => ['bi-house-door', 'Inicio', 'inicio'],
+    'atletas'  => ['bi-person-arms-up', 'Atletas', 'atleta*'],
+    'eventos'  => ['bi-calendar-event', 'Eventos', 'eventos*'],
+    'galeria'  => ['bi-images', 'Galería', 'galeria*'],
+    'contacto' => ['bi-envelope', 'Contactos', 'contacto*'],
+    'menu'     => ['bi-grid', 'Menú', 'menu*'],
   ];
 @endphp
 
 <nav class="nav-inferior" aria-label="Navegación principal">
-  @foreach ($items as $ruta => [$icono, $texto])
-    @php $activo = request()->routeIs($ruta . '*'); @endphp
+  @foreach ($items as $ruta => [$icono, $texto, $patron])
+    @php $activo = request()->routeIs($patron); @endphp
     <a href="{{ route($ruta) }}"
        class="nav-inferior__item{{ $activo ? ' nav-inferior__item--activo' : '' }}"
        @if ($activo) aria-current="page" @endif>
