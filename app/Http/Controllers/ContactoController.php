@@ -17,7 +17,7 @@ class ContactoController extends Controller
 
     public function store(ContactoRequest $request)
     {
-        $contacto = Contacto::create($request->safe()->only(['nombre', 'email', 'telefono', 'mensaje']));
+        $contacto = Contacto::create(array_merge($request->safe()->only(['nombre', 'email', 'telefono', 'tipo_consulta', 'sede', 'asunto', 'mensaje']), ['consentimiento' => true]));
 
         try {
             Mail::to(config('mail.destino_contacto'))->send(new ContactoRecibido($contacto));
