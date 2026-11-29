@@ -18,3 +18,5 @@ Route::post('/contacto', [ContactoController::class, 'store'])
     ->name('contacto.enviar');
 
 Route::view('/menu', 'menu')->name('menu');
+
+Route::view('/acceso', 'acceso')->name('acceso');

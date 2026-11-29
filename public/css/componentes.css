@@ -202,3 +202,6 @@ body{ padding-bottom:110px; }
 /* ===== Cabecera ===== */
 .encabezado{ background:var(--bg-header); }
 .encabezado__icono{ background:var(--bg-card-alt); border:1px solid var(--borde); color:var(--texto); }
+
+.encabezado__acciones{ display:flex; gap:8px; align-items:center; }
+.encabezado__icono:focus-visible{ outline:3px solid var(--teal-texto); outline-offset:2px; }
