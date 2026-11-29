@@ -205,3 +205,26 @@ body{ padding-bottom:110px; }
 
 .encabezado__acciones{ display:flex; gap:8px; align-items:center; }
 .encabezado__icono:focus-visible{ outline:3px solid var(--teal-texto); outline-offset:2px; }
+
+/* ===== Página de Menú ===== */
+.menu-pagina{ padding:var(--esp-3) var(--esp-2); }
+.menu-pagina__titulo{ font-family:var(--fuente-titulo); font-weight:900; font-size:1.5rem; text-transform:uppercase; letter-spacing:-.6px; margin:0 0 6px; color:var(--texto); }
+.menu-pagina__intro{ font-size:.875rem; color:var(--texto-suave); margin:0 0 var(--esp-3); }
+.menu-pagina__lista{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+
+.menu-tarjeta{
+  display:flex; align-items:center; gap:var(--esp-2); padding:var(--esp-2);
+  background:var(--bg-card-alt); border:1px solid var(--borde); border-radius:16px;
+  color:var(--texto); text-decoration:none;
+}
+a.menu-tarjeta:hover{ border-color:var(--teal-texto); }
+a.menu-tarjeta:focus-visible{ outline:3px solid var(--teal-texto); outline-offset:3px; }
+.menu-tarjeta__icono{ font-size:1.375rem; color:var(--teal-texto); flex:none; }
+.menu-tarjeta__texto{ display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; }
+.menu-tarjeta__nombre{ font-family:var(--fuente-titulo); font-weight:700; }
+.menu-tarjeta__detalle{ font-size:.75rem; color:var(--texto-suave); }
+.menu-tarjeta__etiqueta{
+  flex:none; padding:2px 8px; border:1px solid var(--borde); border-radius:999px;
+  font-size:.625rem; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--texto-suave);
+}
+.menu-tarjeta--pendiente{ opacity:.85; }
