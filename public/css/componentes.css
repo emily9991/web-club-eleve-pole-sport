@@ -53,3 +53,12 @@ a.card-atleta:focus-visible{outline:3px solid var(--color-acento);outline-offset
 /* Cuadrícula de atletas (provisional hasta el CSS final de Julián) */
 .atletas__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--esp-2)}
 .atletas__vacio{grid-column:1/-1}
+
+.whatsapp-flotante{
+  position:fixed; right:16px; bottom:calc(var(--nav-alto) + 16px);
+  width:52px; height:52px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:#25D366; color:#071716; font-size:1.6rem;
+  box-shadow:0 4px 12px rgba(0,0,0,.4); z-index:50;
+}
+.whatsapp-flotante:focus-visible{ outline:3px solid #fff; outline-offset:3px; }
