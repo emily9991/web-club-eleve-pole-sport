@@ -11,6 +11,14 @@ return [
         ['numero' => '100+', 'etiqueta' => 'Miembros activos'],
     ],
 
+    'disciplinas' => [
+        'telas-aereas' => 'Telas aéreas',
+        'pole-art'     => 'Pole Art',
+        'pole-sport'   => 'Pole Sport',
+        'pendulo'      => 'Péndulo',
+        'aro-aereo'    => 'Aro aéreo',
+    ],
+
     'categorias' => [
         'elite-senior'    => 'Élite Senior',
         'pole-art'        => 'Pole Art & Coreografía',
