@@ -16,6 +16,7 @@
   <link href="{{ asset('css/variables.css') }}" rel="stylesheet">
   <link href="{{ asset('css/estilos.css') }}" rel="stylesheet">
   <link href="{{ asset('css/componentes.css') }}" rel="stylesheet">
+  <link href="{{ asset('css/escritorio.css') }}" rel="stylesheet">
   @stack('estilos')
   @include('partials.clarity')
 </head>

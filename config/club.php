@@ -11,6 +11,15 @@ return [
         ['numero' => '100+', 'etiqueta' => 'Miembros activos'],
     ],
 
+    'navegacion' => [
+        'inicio'   => ['bi-house-door', 'Inicio', 'inicio'],
+        'atletas'  => ['bi-person-arms-up', 'Atletas', 'atleta*'],
+        'eventos'  => ['bi-calendar-event', 'Eventos', 'eventos*'],
+        'galeria'  => ['bi-images', 'Galería', 'galeria*'],
+        'contacto' => ['bi-envelope', 'Contactos', 'contacto*'],
+        'menu'     => ['bi-grid', 'Menú', 'menu*'],
+    ],
+
     'disciplinas' => [
         'telas-aereas' => 'Telas aéreas',
         'pole-art'     => 'Pole Art',

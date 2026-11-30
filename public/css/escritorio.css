@@ -1,0 +1,39 @@
+/* Menú superior: oculto en celular */
+.encabezado__nav { display: none; }
+
+@media (min-width: 992px) {
+  .encabezado__nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .encabezado__nav-item {
+    padding: 8px 16px;
+    border-radius: 12px;
+    color: #EAF2F0;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .encabezado__nav-item:hover,
+  .encabezado__nav-item:focus-visible {
+    background: rgba(72, 209, 204, 0.15);
+  }
+
+  .encabezado__nav-item--activo {
+    background: #007D7B;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  /* La barra inferior solo existe en celular y tableta */
+  .nav-inferior { display: none; }
+
+  /* Contenido centrado a 1200 px */
+  #contenido {
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+}
