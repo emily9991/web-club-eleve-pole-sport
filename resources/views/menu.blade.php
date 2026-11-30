@@ -30,8 +30,18 @@
       </a>
     </li>
 
+    <li>
+      <a class="menu-tarjeta" href="{{ route('afiliarte') }}">
+        <i class="bi bi-person-plus menu-tarjeta__icono" aria-hidden="true"></i>
+        <span class="menu-tarjeta__texto">
+          <span class="menu-tarjeta__nombre">Cómo afiliarte</span>
+          <span class="menu-tarjeta__detalle">Pasos para hacer parte del club</span>
+        </span>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+      </a>
+    </li>
+
     @foreach ([
-      ['bi-person-plus', 'Cómo afiliarte', 'Pasos para hacer parte del club'],
       ['bi-shield-check', 'Menores de edad', 'Requisitos y autorización'],
       ['bi-file-text', 'Términos y condiciones', 'Normas de uso del club'],
     ] as [$icono, $nombre, $detalle])
