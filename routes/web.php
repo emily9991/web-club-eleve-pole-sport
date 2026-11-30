@@ -24,3 +24,4 @@ Route::view('/acceso', 'acceso')->name('acceso');
 Route::get('/eventos/{evento:slug}', [EventoController::class, 'show'])->name('evento');
 Route::view('/disciplinas', 'disciplinas')->name('disciplinas');
 Route::view('/como-afiliarte', 'como-afiliarte')->name('afiliarte');
+Route::view('/menores', 'menores')->name('menores');
