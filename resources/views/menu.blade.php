@@ -19,6 +19,17 @@
       </a>
     </li>
 
+    <li>
+      <a class="menu-tarjeta" href="{{ route('disciplinas') }}">
+        <i class="bi bi-stars menu-tarjeta__icono" aria-hidden="true"></i>
+        <span class="menu-tarjeta__texto">
+          <span class="menu-tarjeta__nombre">Disciplinas</span>
+          <span class="menu-tarjeta__detalle">Telas, pole, péndulo y aro aéreo</span>
+        </span>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+      </a>
+    </li>
+
     @foreach ([
       ['bi-person-plus', 'Cómo afiliarte', 'Pasos para hacer parte del club'],
       ['bi-shield-check', 'Menores de edad', 'Requisitos y autorización'],
