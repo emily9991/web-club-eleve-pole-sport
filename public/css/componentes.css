@@ -278,3 +278,30 @@ section.stats.stats--tarjeta .stats__label{ font-size:.8125rem; font-weight:400;
 
 .inicio-acciones{ display:flex; flex-direction:column; gap:var(--esp-2); padding:0 var(--esp-2); }
 @media (min-width:768px){ .inicio-acciones{ flex-direction:row; } }
+
+/* ===== INICIO · Atletas destacadas según el prototipo ===== */
+.destacadas__kicker{ margin:0; font-family:var(--fuente-titulo); font-weight:700; font-size:.75rem; letter-spacing:1.2px; text-transform:uppercase; color:var(--teal-texto); }
+.destacadas__titulo{ margin:var(--esp-2) 0 var(--esp-1); font-family:var(--fuente-titulo); font-weight:800; font-size:1.75rem; text-transform:uppercase; color:var(--texto); }
+.destacadas__subtitulo{ margin:0 0 var(--esp-3); color:var(--texto-suave); }
+
+.destacada{ display:grid; grid-template-columns:110px 1fr; gap:var(--esp-2); align-items:start; padding:var(--esp-2); background:#142626; border:1px solid var(--borde); border-radius:16px; color:inherit; text-decoration:none; }
+.destacada:focus-visible{ outline:3px solid var(--teal-texto); outline-offset:3px; }
+.destacada__foto{ display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:12px; background:var(--bg-chip); }
+.destacada__datos{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.destacada__categoria{ font-size:.75rem; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--teal-texto); }
+.destacada__nombre{ font-family:var(--fuente-titulo); font-weight:700; font-size:1.25rem; line-height:1.2; color:var(--texto); }
+.destacada__cita{ font-size:.9375rem; color:var(--texto-suave); display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+.destacada__puntaje{ font-size:.875rem; font-weight:600; color:var(--naranja); }
+
+/* ===== Botones y enlaces fuera de tarjetas: centrados ===== */
+.inicio-acciones{ justify-content:center; align-items:stretch; }
+.inicio-acciones .hero__cta{ justify-content:center; text-align:center; }
+@media (min-width:768px){
+  .inicio-acciones .hero__cta{ min-width:220px; }
+}
+
+.cuadro-honor__ver-todas,
+.eventos-preview__link,
+.galeria-preview__link{
+  display:block; width:fit-content; margin:var(--esp-2) auto 0; text-align:center;
+}
