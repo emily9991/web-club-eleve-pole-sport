@@ -37,3 +37,21 @@
     margin-inline: auto;
   }
 }
+
+@media (min-width: 992px) {
+  .cuadro-honor__lista {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  body { padding-bottom: 0; }
+
+  .eventos__lista {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--esp-2);
+  }
+
+  .eventos__lista .card-evento { margin-bottom: 0; }
+}
