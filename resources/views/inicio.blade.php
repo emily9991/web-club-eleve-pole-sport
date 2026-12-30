@@ -5,27 +5,25 @@
 @section('contenido')
 
   <!-- HERO -->
-  <div class="hero__contenido">
-    <p class="hero__etiqueta">Club oficial de Pole Sport Colombia</p>
-    <h1 class="hero__titulo">
-      Eleva tu fuerza,
-      <span class="hero__titulo-acento">supera tus límites</span>
-    </h1>
-    <p class="hero__propuesta">Entrena, compite y crece con la comunidad de pole sport de alto rendimiento en Colombia.</p>
-    <div class="hero__botones">
-      <a href="{{ route('atletas') }}" class="hero__cta">
-        VER ATLETAS
-        <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/></svg>
-      </a>
-      <a href="{{ route('eventos') }}" class="hero__cta hero__cta--outline">
-        VER EVENTOS
-        <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/></svg>
-      </a>
+  <section class="inicio-hero">
+    <div class="hero__contenido">
+      <p class="hero__etiqueta">Club oficial de Pole Sport Colombia</p>
+      <h1 class="hero__titulo">
+        Eleva tu fuerza,
+        <span class="hero__titulo-acento">supera tus límites</span>
+      </h1>
+      {{-- <p class="hero__propuesta">Entrena, compite y crece con la comunidad de pole sport de alto rendimiento en Colombia.</p> --}}
     </div>
-  </div>
+    <img class="inicio-hero__imagen" src="{{ asset('img/general/hero.webp') }}" alt="" width="1600" height="834" fetchpriority="high">
+  </section>
 
   <!-- STATS -->
   @include('partials.indicadores')
+
+  <div class="inicio-acciones">
+    <a href="{{ route('contacto') }}" class="hero__cta">AGENDAR EVALUACIÓN</a>
+    <a href="{{ url('/disciplinas') }}" class="hero__cta hero__cta--outline">VER DISCIPLINAS</a>
+  </div>
 
   <!-- ATLETAS DESTACADOS -->
   @include('partials.cuadro-honor')

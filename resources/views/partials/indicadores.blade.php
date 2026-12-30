@@ -1,8 +1,8 @@
-<section class="stats" aria-label="El club en cifras">
-  @foreach (config('club.indicadores') as $indicador)
+<section class="stats stats--tarjeta" aria-label="El club en cifras">
+  @foreach ($cifras as $cifra)
     <div class="stats__item">
-      <span class="stats__numero">{{ $indicador['numero'] }}</span>
-      <span class="stats__label">{{ $indicador['etiqueta'] }}</span>
+      <span class="stats__numero">{{ $cifra['numero'] }}</span>
+      <span class="stats__label">{{ $cifra['etiqueta'] }}</span>
     </div>
   @endforeach
 </section>

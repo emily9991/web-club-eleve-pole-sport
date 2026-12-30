@@ -261,3 +261,20 @@ a.menu-tarjeta:focus-visible{ outline:3px solid var(--teal-texto); outline-offse
 .ficha__mosaico img{ width:100%; height:160px; object-fit:cover; border-radius:12px; display:block; }
 .ficha__mosaico img:first-child{ grid-column:span 2; height:220px; }
 @media (min-width:768px){ .ficha{ max-width:900px; margin-inline:auto; } .ficha__mosaico{ grid-template-columns:repeat(3,1fr); } .ficha__mosaico img:first-child{ grid-column:span 3; } }
+
+/* ===== INICIO · hero y cifras según el prototipo ===== */
+.inicio-hero{ display:flex; flex-direction:column; gap:var(--esp-2); padding:var(--esp-2) var(--esp-2) 0; }
+.inicio-hero__imagen{ display:block; width:100%; height:auto; aspect-ratio:1600/834; max-height:480px; object-fit:cover; object-position:center; border-radius:16px; }
+
+section.stats.stats--tarjeta{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:var(--esp-2);
+  margin:var(--esp-2); padding:var(--esp-2);
+  background:#142626; border:1px solid var(--borde); border-radius:16px;
+}
+section.stats.stats--tarjeta .stats__item{ display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; }
+section.stats.stats--tarjeta .stats__item + .stats__item{ border-left:0; }
+section.stats.stats--tarjeta .stats__numero{ font-size:1.5rem; font-weight:700; color:var(--teal-texto); text-transform:none; }
+section.stats.stats--tarjeta .stats__label{ font-size:.8125rem; font-weight:400; letter-spacing:0; text-transform:none; color:var(--texto-suave); }
+
+.inicio-acciones{ display:flex; flex-direction:column; gap:var(--esp-2); padding:0 var(--esp-2); }
+@media (min-width:768px){ .inicio-acciones{ flex-direction:row; } }
