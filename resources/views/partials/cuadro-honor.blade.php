@@ -10,7 +10,7 @@
         <a class="destacada" href="{{ route('atleta', $atleta) }}"
            aria-label="Ver perfil de {{ $atleta->nombre }}">
           @if ($atleta->foto_portada)
-            <img class="destacada__foto" src="{{ asset('storage/' . $atleta->foto_portada) }}"
+            <img class="destacada__foto" src="{{ \App\Support\Media::url($atleta->foto_portada) }}"
                  alt="{{ $atleta->nombre }}, atleta de pole sport" width="110" height="147" loading="lazy">
           @else
             <span class="destacada__foto destacada__foto--vacia" role="img"

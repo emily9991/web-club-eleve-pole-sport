@@ -54,7 +54,7 @@
     <h2 class="galeria-preview__titulo">Galería</h2>
     <div class="galeria-preview__grid">
       @forelse ($galeria as $foto)
-        <img src="{{ asset('storage/' . $foto->archivo) }}"
+        <img src="{{ \App\Support\Media::url($foto->archivo) }}"
              alt="{{ $foto->descripcion }}"
              class="galeria-preview__item" loading="lazy">
       @empty

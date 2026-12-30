@@ -29,7 +29,7 @@
         <h2 id="fotos-titulo" class="evento__subtitulo">Así se vive nuestra comunidad</h2>
         <div class="evento__fotos">
           @foreach ($evento->fotos as $foto)
-            <img src="{{ asset('storage/' . $foto->archivo) }}" alt="{{ $foto->descripcion }}" loading="lazy">
+            <img src="{{ \App\Support\Media::url($foto->archivo) }}" alt="{{ $foto->descripcion }}" loading="lazy">
           @endforeach
         </div>
       </section>

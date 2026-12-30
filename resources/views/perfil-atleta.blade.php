@@ -15,7 +15,7 @@
 
     <div class="ficha__media">
       @if ($atleta->foto_portada)
-        <img src="{{ asset('storage/' . $atleta->foto_portada) }}"
+        <img src="{{ \App\Support\Media::url($atleta->foto_portada) }}"
              alt="{{ $atleta->nombre }}, atleta de pole sport" class="ficha__foto">
       @else
         <div class="ficha__foto ficha__foto--vacia" role="img" aria-label="{{ $atleta->nombre }}, foto pendiente"></div>
@@ -92,7 +92,7 @@
       <h2 id="mosaico-titulo">Galería</h2>
       @forelse ($atleta->fotos as $foto)
         @if ($loop->first)<div class="ficha__mosaico">@endif
-        <img src="{{ asset('storage/' . $foto->archivo) }}" alt="{{ $foto->descripcion }}" loading="lazy">
+        <img src="{{ \App\Support\Media::url($foto->archivo) }}" alt="{{ $foto->descripcion }}" loading="lazy">
         @if ($loop->last)</div>@endif
       @empty
         <p class="ficha__vacio">Pronto subiremos más fotos.</p>

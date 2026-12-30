@@ -32,10 +32,10 @@
       @forelse ($fotos as $foto)
         <button type="button"
                 class="galeria__item {{ $foto->destacada ? 'galeria__item--destacada' : '' }}"
-                data-src="{{ asset('storage/' . $foto->archivo) }}"
+                data-src="{{ \App\Support\Media::url($foto->archivo) }}"
                 data-alt="{{ $foto->descripcion }}"
                 aria-label="Ampliar foto: {{ $foto->descripcion }}">
-          <img src="{{ asset('storage/' . $foto->archivo) }}" alt="" loading="lazy">
+          <img src="{{ \App\Support\Media::url($foto->archivo) }}" alt="" loading="lazy">
           <span class="galeria__item-label">{{ $foto->descripcion }}</span>
         </button>
       @empty

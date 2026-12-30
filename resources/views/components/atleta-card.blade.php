@@ -5,7 +5,7 @@
   @if ($detalle)
     <div class="card-atleta__media">
       @if ($atleta->foto_portada)
-        <img src="{{ asset('storage/' . $atleta->foto_portada) }}"
+        <img src="{{ \App\Support\Media::url($atleta->foto_portada) }}"
              alt="{{ $atleta->nombre }}, atleta de pole sport"
              class="card-atleta__foto" loading="lazy">
       @else
@@ -41,7 +41,7 @@
     </div>
   @else
     @if ($atleta->foto_portada)
-      <img src="{{ asset('storage/' . $atleta->foto_portada) }}"
+      <img src="{{ \App\Support\Media::url($atleta->foto_portada) }}"
            alt="{{ $atleta->nombre }}, atleta de pole sport"
            class="card-atleta__foto" loading="lazy">
     @else
