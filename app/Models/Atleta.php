@@ -13,7 +13,7 @@ class Atleta extends Model
         'nombre', 'slug', 'categoria', 'estado', 'descripcion', 'logro',
         'biografia', 'foto_portada', 'destacado', 'puntaje', 'posicion',
         'cita', 'medalla', 'especialidades', 'anio_inicio',
-        'competencias', 'videos', 'redes',
+        'competencias', 'videos', 'redes', 'roles', 'foto_juez',
     ];
 
     protected function casts(): array
@@ -21,6 +21,7 @@ class Atleta extends Model
         return [
             'destacado'      => 'boolean',
             'especialidades' => 'array',
+            'roles'          => 'array',
             'competencias'   => 'array',
             'videos'         => 'array',
             'redes'          => 'array',
