@@ -519,3 +519,16 @@ button.menu-tarjeta--boton:focus-visible{outline:3px solid var(--teal-texto);out
 .btn-club--secundario{background:rgba(15,155,163,0.16);color:#e8fbfc;border-color:rgba(15,155,163,0.65)}
 .btn-club--enlace{background:transparent;color:#5ce1e6;border-color:rgba(92,225,230,0.45)}
 .btn-club:hover{transform:translateY(-1px);opacity:0.95}
+
+/* Paneles dobles en Acceso */
+.acceso-paneles{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.1rem}
+@media (min-width:700px){.acceso-paneles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.acceso-tarjeta{background:rgba(10,36,39,0.72);border:1px solid rgba(92,225,230,0.28);border-radius:18px;padding:1.15rem;display:flex;flex-direction:column;gap:0.8rem}
+.acceso-tarjeta--admin{border-color:rgba(255,153,0,0.42)}
+.acceso-tarjeta__cabecera{display:flex;align-items:center;gap:0.75rem}
+.acceso-tarjeta__icono{font-size:1.5rem;color:#5ce1e6;flex-shrink:0}
+.acceso-tarjeta--admin .acceso-tarjeta__icono{color:#ff9900}
+.acceso-tarjeta h2{margin:0;font-size:1.12rem;line-height:1.25}
+.acceso-tarjeta__sub{margin:0.15rem 0 0;font-size:0.85rem;opacity:0.82}
+.acceso-tarjeta__texto{margin:0;font-size:0.93rem;line-height:1.5;opacity:0.92}
+.acceso-tarjeta__acciones{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:auto}

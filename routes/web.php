@@ -53,3 +53,5 @@ Route::post('/menores-de-edad/enviar', function (Illuminate\Http\Request $reques
     $data['documento_firmado']->store('autorizaciones-menores');
     return back()->with('estado_menores', 'Constancia recibida. Gracias por enviar la autorización firmada.');
 })->name('menores.enviar');
+Route::view('/acceso/usuario', 'acceso')->name('acceso.usuario');
+Route::view('/acceso/administrativo', 'acceso')->name('acceso.admin');
