@@ -41,3 +41,5 @@ Route::get('/historias/{slug}', function (string $slug) {
 
     return view('historia', compact('h', 'fotos'));
 })->name('historia');
+
+Route::view('/privacidad', 'privacidad')->name('privacidad');
