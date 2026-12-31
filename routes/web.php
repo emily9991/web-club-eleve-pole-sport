@@ -43,3 +43,5 @@ Route::get('/historias/{slug}', function (string $slug) {
 })->name('historia');
 
 Route::view('/privacidad', 'privacidad')->name('privacidad');
+Route::view('/terminos-y-condiciones', 'terminos')->name('terminos');
+Route::view('/quienes-somos', 'quienes-somos')->name('quienes-somos');
