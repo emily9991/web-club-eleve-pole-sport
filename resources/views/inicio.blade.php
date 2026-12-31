@@ -25,6 +25,7 @@
     <a href="{{ url('/disciplinas') }}" class="hero__cta hero__cta--outline">VER DISCIPLINAS</a>
   </div>
 
+  @include('partials.invita')
   <!-- ATLETAS DESTACADOS -->
   @include('partials.cuadro-honor')
 
@@ -52,18 +53,9 @@
   </section>
 
   <!-- GALERÍA -->
-  <section class="galeria-preview">
-    <h2 class="galeria-preview__titulo">Galería</h2>
-    <div class="galeria-preview__grid">
-      @forelse ($galeria as $foto)
-        <img src="{{ \App\Support\Media::url($foto->archivo) }}"
-             alt="{{ $foto->descripcion }}"
-             class="galeria-preview__item" loading="lazy">
-      @empty
-        <p class="galeria-preview__vacio">Pronto subiremos nuevas fotos.</p>
-      @endforelse
-    </div>
-    <a href="{{ route('galeria') }}" class="galeria-preview__link">Ver galería completa</a>
-  </section>
+  @include('partials.galeria-inicio')
+
+  @include('partials.unete')
+
 
 @endsection

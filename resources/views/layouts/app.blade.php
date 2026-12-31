@@ -28,9 +28,7 @@
     @yield('contenido')
   </main>
 
-  <footer class="footer">
-    <p class="footer__texto">&copy; {{ date('Y') }} Club Elevé · Pole Sport Colombia</p>
-  </footer>
+  @include('partials.pie')
 
   @include('partials.nav-inferior')
   @include('partials.whatsapp')

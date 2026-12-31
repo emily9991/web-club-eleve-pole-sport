@@ -34,3 +34,10 @@ if (app()->isLocal()) {
         return back()->with('ok', 'Guardado ✓');
     });
 }
+
+Route::get('/historias/{slug}', function (string $slug) {
+    $h = config('historias')[$slug] ?? abort(404);
+    $fotos = \App\Models\GaleriaFoto::where('album', $h['album'])->orderBy('id')->get();
+
+    return view('historia', compact('h', 'fotos'));
+})->name('historia');

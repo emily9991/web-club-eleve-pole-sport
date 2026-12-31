@@ -23,7 +23,7 @@ class InicioController extends Controller
             'cifras'  => $cifras,
             'atletas' => Atleta::where('destacado', true)->orderByDesc('puntaje')->orderBy('nombre')->limit(3)->get(),
             'eventos' => Evento::proximos()->limit(3)->get(),
-            'galeria' => GaleriaFoto::latest()->limit(6)->get(),
+            'galeria' => GaleriaFoto::orderBy('id')->get()->groupBy(fn ($f) => $f->grupo ? $f->album . '-' . $f->grupo : 'foto-' . $f->id)->sortByDesc(fn ($g) => $g->count())->take(4)->map(fn ($g) => $g->sortBy('grupo_orden')->values())->values(),
         ]);
     }
 }
