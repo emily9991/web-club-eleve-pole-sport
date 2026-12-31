@@ -351,3 +351,15 @@ main section[aria-labelledby="participaciones-titulo"]{box-sizing:border-box;wid
 section[aria-labelledby="participaciones-titulo"] .ficha__seccion--caja{margin:0!important;padding:24px}
 section[aria-labelledby="participaciones-titulo"] h3{font-size:1.35rem}
 section[aria-labelledby="participaciones-titulo"] strong{color:var(--color-secundario)}
+
+
+/* Galería */
+main .galeria__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:16px;max-width:1200px;margin-inline:auto}
+@media (min-width:992px){main .galeria__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
+main .galeria__grid .galeria__item{display:flex;flex-direction:column;grid-column:auto;grid-row:auto;width:100%;height:auto;aspect-ratio:auto;margin:0;padding:8px;background:linear-gradient(160deg,#162d2d,#0f2121);border:1px solid rgba(72,209,204,.2);border-radius:18px;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+main .galeria__grid .galeria__item img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:12px}
+main .galeria__grid .galeria__item-label{position:static;display:flex;flex-direction:column;gap:4px;padding:12px 6px 6px;background:none;color:#eaf2f0}
+main .galeria__item-label span:first-child:not(:only-child){font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-secundario)}
+main .galeria__item-label span:last-child{font-size:.9rem;font-weight:600;line-height:1.3}
+main .galeria__grid .galeria__item:hover,main .galeria__grid .galeria__item:focus-visible{transform:translateY(-4px);border-color:var(--color-secundario);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){main .galeria__grid .galeria__item{transition:none;transform:none!important}}

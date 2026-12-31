@@ -36,7 +36,7 @@
                 data-alt="{{ $foto->descripcion }}"
                 aria-label="Ampliar foto: {{ $foto->descripcion }}">
           <img src="{{ \App\Support\Media::url($foto->archivo) }}" alt="" loading="lazy">
-          <span class="galeria__item-label">{{ $foto->descripcion }}</span>
+          <span class="galeria__item-label">@foreach (explode(": ", $foto->descripcion, 2) as $linea)<span>{{ $linea }}</span>@endforeach</span>
         </button>
       @empty
         <p class="galeria__vacio">

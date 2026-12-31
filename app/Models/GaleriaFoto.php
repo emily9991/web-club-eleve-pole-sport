@@ -14,9 +14,10 @@ class GaleriaFoto extends Model
         'entrenamientos' => 'Entrenamientos',
         'backstage'     => 'Backstage',
         'masterclasses' => 'Masterclasses',
+        'comunidad'     => 'Comunidad',
     ];
 
-    protected $fillable = ['archivo', 'descripcion', 'categoria', 'destacada', 'evento_id'];
+    protected $fillable = ['archivo', 'descripcion', 'categoria', 'destacada', 'evento_id', 'album'];
 
     protected function casts(): array
     {
