@@ -7,7 +7,7 @@
 <section class="ficha__seccion" aria-labelledby="participaciones-titulo">
   <h2 id="participaciones-titulo">Nuestra participación</h2>
   <p>El club colabora como staff, de la mano de la Fundación Pole Ser.</p>
-  @foreach ($items as [$anio, $nombre, $texto, $dato, $album])
+  @foreach (array_reverse($items) as [$anio, $nombre, $texto, $dato, $album])
     <div class="ficha__seccion--caja" style="margin-bottom:16px">
       <p><strong>{{ $anio }}</strong> · {{ $dato }}</p>
       <h3>{{ $nombre }}</h3>

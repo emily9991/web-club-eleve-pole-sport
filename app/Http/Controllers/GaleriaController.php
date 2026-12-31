@@ -11,8 +11,8 @@ class GaleriaController extends Controller
 
     private const ALBUMES = [
         "pole-urbano-2026"  => "2026 · Pole Urbano",
-        "distrito-a-2025"   => "2025 · Festival Distrito A",
         "nacional-aps-2025" => "2025 · Nacional APS",
+        "distrito-a-2025"   => "2025 · Festival Distrito A",
         "canal13-2024"      => "2024 · Canal 13",
     ];
 
@@ -35,6 +35,9 @@ class GaleriaController extends Controller
             ->get()
             ->groupBy(fn ($f) => $f->grupo ? $f->album . '|' . $f->grupo : 'foto-' . $f->id)
             ->map(fn ($g) => $g->sortBy('grupo_orden')->values())
+            ->sortBy(fn ($g) => array_flip(
+                array_keys(self::ALBUMES)
+            )[$g->first()->album] ?? 99)
             ->values();
 
         return view('galeria', [

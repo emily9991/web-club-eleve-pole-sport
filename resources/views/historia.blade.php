@@ -9,6 +9,10 @@
     <p><a href="{{ route('eventos') }}">← Volver a eventos</a></p>
     <h1>{{ $h['titulo'] }}</h1>
     @if ($h['fecha'])<p class="historia__fecha">{{ $h['fecha'] }}</p>@endif
+    @isset($h['portada'])
+      <img class="historia__portada" src="{{ asset($h['portada']) }}"
+           alt="Foto grupal: {{ $h['titulo'] }}">
+    @endisset
     @foreach ($h['parrafos'] as $p)<p>{{ $p }}</p>@endforeach
 
     @if ($h['artistas'])
