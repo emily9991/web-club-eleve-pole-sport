@@ -86,6 +86,19 @@ Route::middleware('auth')->group(function () {
         return view('usuario.panel', ['user' => Auth::user()]);
     })->name('panel.usuario');
 
+    Route::post('/mi-cuenta/vault', function (Illuminate\Http\Request $request) {
+        $data = $request->validate([
+            'archivo' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,mp4', 'max:256000'],
+            'titulo'  => ['nullable', 'string', 'max:120'],
+        ]);
+
+        $user = $request->user();
+        $rutaArchivo = $data['archivo']->store('vault-competencia/' . $user->id);
+
+        return back()
+            ->with('estado_panel', 'Archivo guardado en tu Vault de competencia: ' . basename($rutaArchivo));
+    })->name('panel.vault.store');
+
     Route::post('/logout', function (Request $request) {
         Auth::logout();
         $request->session()->invalidate();

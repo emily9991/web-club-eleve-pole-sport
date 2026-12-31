@@ -5,12 +5,38 @@
 
 @section('contenido')
 <link href="{{ asset('css/registro.css') }}" rel="stylesheet">
+<link href="{{ asset('css/panel-usuario.css') }}" rel="stylesheet">
 
-<section class="menu-pagina registro-aislado">
-  <h1 class="menu-pagina__titulo">Mi cuenta</h1>
-  <p class="menu-pagina__intro">
-    Hola, <strong>{{ $user->name }}</strong>.
-  </p>
+@php
+  $iniciales = collect(explode(' ', trim($user->name ?? 'U')))
+    ->filter()
+    ->take(2)
+    ->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))
+    ->implode('');
+  $afiliado = (bool) ($user->es_afiliado ?? false);
+  $nickname = $user->nickname ?? null;
+  $nivelActual = old('nivel', $user->nivel ?? 'Beginner');
+  $fraseActual = old('frase', $user->frase ?? '');
+  $trayectoriaActual = old('trayectoria', $user->trayectoria ?? '');
+@endphp
+
+<section class="panel-eleve" aria-label="Zona de usuario y atleta">
+  <header class="panel-eleve__header-sticky">
+    <div>
+      <p class="panel-eleve__eyebrow">Zona de usuario &amp; atleta</p>
+      <p class="panel-eleve__meta">Gestión, medios y agenda del club</p>
+    </div>
+
+    <div class="panel-eleve__header-acciones">
+      <span class="panel-eleve__badge {{ $afiliado ? '' : 'panel-eleve__badge--pendiente' }}">
+        {{ $afiliado ? 'Activa' : 'Sin afiliación' }}
+      </span>
+      <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button class="panel-eleve__logout-btn" type="submit">Cerrar sesión</button>
+      </form>
+    </div>
+  </header>
 
   @if (session('estado_panel'))
     <div class="legal-bloque" role="status">
@@ -18,25 +44,304 @@
     </div>
   @endif
 
-  <div class="registro-aislado__form">
-    <div class="registro-aislado__check-box">
-      <p class="registro-aislado__label">Estado de afiliación</p>
-      <p class="registro-aislado__check" style="cursor:default;">
-        {{ $user->es_afiliado ? 'Afiliado al Club Elevé' : 'Cuenta sin afiliación registrada' }}
-        @if ($user->codigo_afiliacion)
-          — Código: <strong>{{ $user->codigo_afiliacion }}</strong>
-        @endif
-      </p>
-    </div>
+  <div class="panel-eleve__grid">
+    <aside class="panel-eleve__sidebar" aria-label="Resumen de cuenta">
+      <div class="panel-eleve__card">
+        <div class="panel-eleve__perfil">
+          <div class="panel-eleve__avatar" aria-hidden="true">{{ $iniciales ?: 'CE' }}</div>
+          <div>
+            <h1 class="panel-eleve__nombre">{{ $user->name }}</h1>
+            <p class="panel-eleve__meta" id="perfil-nickname-visible">
+              {{ $nickname ? '@' . ltrim($nickname, '@') : 'Sin nickname artístico aún' }}
+            </p>
+            @if (!empty($user->codigo_afiliacion))
+              <p class="panel-eleve__meta">ID: <strong>{{ $user->codigo_afiliacion }}</strong></p>
+            @endif
+          </div>
+        </div>
 
-    <div class="registro-aislado__acciones">
-      <a class="btn-club btn-club--secundario" href="{{ url('/como-afiliarte') }}">Cómo afiliarte</a>
-      <a class="btn-club btn-club--enlace" href="{{ url('/eventos') }}">Ver eventos</a>
-      <form method="POST" action="{{ route('logout') }}" style="width:100%;">
-        @csrf
-        <button class="registro-aislado__submit" type="submit">Cerrar sesión</button>
-      </form>
+        <nav class="panel-eleve__nav" role="tablist" aria-label="Secciones del perfil">
+          <button type="button" class="panel-eleve__tab" role="tab" aria-selected="true" data-tab="camino">
+            <span>Mi camino, a mi ritmo</span>
+            <span aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="panel-eleve__tab" role="tab" aria-selected="false" data-tab="instructor">
+            <span>Perfil instructor</span>
+            <span aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="panel-eleve__tab" role="tab" aria-selected="false" data-tab="vault">
+            <span>Vault de competencia</span>
+            <span aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="panel-eleve__tab" role="tab" aria-selected="false" data-tab="agenda">
+            <span>Mi agenda</span>
+            <span aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="panel-eleve__tab" role="tab" aria-selected="false" data-tab="configuracion">
+            <span>Configuración</span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </nav>
+</div>
+    </aside>
+
+    <div class="panel-eleve__main">
+      <div class="panel-eleve__card panel-eleve__tabpanel" data-panel="camino">
+        <p class="panel-eleve__eyebrow">Mi camino, a mi ritmo</p>
+        <h2 class="panel-eleve__subtitulo">Mi nivel como atleta</h2>
+        <p class="panel-eleve__meta">Elige el nivel que mejor describa tu momento actual.</p>
+
+        <div class="panel-eleve__grid-2" style="margin-top:0.9rem;" role="group" aria-label="Seleccionar nivel">
+          @foreach (['Beginner', 'Intermedio', 'Avanzado', 'Élite'] as $nivel)
+            <button
+              type="button"
+              class="panel-eleve__pill-btn {{ $nivelActual === $nivel ? 'panel-eleve__pill-btn--activo' : '' }}"
+              data-nivel="{{ $nivel }}"
+            >
+              {{ $nivel }}
+            </button>
+          @endforeach
+        </div>
+
+        <div class="panel-eleve__campo">
+          <label class="panel-eleve__label" for="frase-representativa">Frase que me representa</label>
+          <input
+            id="frase-representativa"
+            class="panel-eleve__input"
+            type="text"
+            maxlength="150"
+            value="{{ $fraseActual }}"
+            placeholder="Ej. Precisión, control y fluidez en cada giro"
+          >
+          <div class="panel-eleve__ayuda">
+            <span>Máximo 150 caracteres</span>
+            <span id="contador-frase">0/150</span>
+          </div>
+        </div>
+
+        <div class="panel-eleve__campo">
+          <label class="panel-eleve__label" for="trayectoria-perfil">Introducción y trayectoria (atleta, instructor o ambas)</label>
+          <textarea
+            id="trayectoria-perfil"
+            class="panel-eleve__textarea"
+            maxlength="1000"
+            placeholder="Cuéntale al club tu proceso deportivo, certificaciones, competencias o experiencia docente..."
+          >{{ $trayectoriaActual }}</textarea>
+          <div class="panel-eleve__ayuda">
+            <span>Máximo 1000 caracteres</span>
+            <span id="contador-trayectoria">0/1000</span>
+          </div>
+        </div>
+
+        <label class="panel-eleve__check" style="margin-top:0.9rem;">
+          <input type="checkbox" disabled>
+          <span>Mostrar mi nivel al público (pendiente de guardar en perfil)</span>
+        </label>
+      </div>
+
+      <div class="panel-eleve__card panel-eleve__tabpanel" data-panel="instructor" hidden>
+        <p class="panel-eleve__eyebrow">Perfil instructor</p>
+        <h2 class="panel-eleve__subtitulo">Áreas en las que enseño</h2>
+        <p class="panel-eleve__meta">Información que se reflejará en las tarjetas según el perfil del usuario.</p>
+        <div class="panel-eleve__checks">
+          @foreach (['Pole Sport', 'Lyra', 'Telas', 'Péndulo'] as $area)
+            <label class="panel-eleve__check">
+              <input type="checkbox" disabled>
+              <span>{{ $area }}</span>
+            </label>
+          @endforeach
+        </div>
+      </div>
+
+      <div class="panel-eleve__card panel-eleve__tabpanel" data-panel="vault" hidden>
+        <div class="panel-eleve__top" style="margin-bottom:0.75rem;">
+          <div>
+            <p class="panel-eleve__eyebrow">Vault de competencia</p>
+            <h2 class="panel-eleve__subtitulo">Subida de medios: fotos y videos</h2>
+          </div>
+          <span class="panel-eleve__badge">Habilitado</span>
+        </div>
+
+        <form class="panel-eleve__vault" method="POST" action="{{ route('panel.vault.store') }}" enctype="multipart/form-data">
+          @csrf
+          <div class="panel-eleve__campo" style="margin-top:0;text-align:left;">
+            <label class="panel-eleve__label" for="vault-archivo">Selecciona foto o video de rutina</label>
+            <input
+              id="vault-archivo"
+              name="archivo"
+              class="panel-eleve__input"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp,.mp4,image/jpeg,image/png,image/webp,video/mp4"
+              required
+            >
+            <div class="panel-eleve__ayuda">
+              <span>Formatos: JPG, PNG, WEBP, MP4</span>
+              <span id="vault-archivo-nombre">Sin archivo seleccionado</span>
+            </div>
+          </div>
+
+          <div class="panel-eleve__campo" style="text-align:left;">
+            <label class="panel-eleve__label" for="vault-titulo">Título o referencia (opcional)</label>
+            <input
+              id="vault-titulo"
+              name="titulo"
+              class="panel-eleve__input"
+              type="text"
+              maxlength="120"
+              placeholder="Ej. Secuencia giro base - Sede Salitre"
+            >
+          </div>
+
+          <div id="vault-preview" class="panel-eleve__meta" style="margin-top:0.85rem;"></div>
+
+          <div style="margin-top:1rem;">
+            <button class="btn-club btn-club--primario" type="submit">Subir al vault</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel-eleve__card panel-eleve__tabpanel" data-panel="agenda" hidden>
+        <div class="panel-eleve__top">
+          <div>
+            <p class="panel-eleve__eyebrow">Mi agenda</p>
+            <h2 class="panel-eleve__subtitulo">Eventos y torneos</h2>
+          </div>
+          <a class="btn-club btn-club--enlace" href="{{ url('/eventos') }}">Ver eventos</a>
+        </div>
+        <p class="panel-eleve__meta" style="margin-top:0.75rem;">
+          Aún no hay inscripciones registradas en tu cuenta.
+        </p>
+      </div>
+
+      <div class="panel-eleve__card panel-eleve__tabpanel" data-panel="configuracion" hidden>
+        <p class="panel-eleve__eyebrow">Configuración</p>
+        <h2 class="panel-eleve__subtitulo">Cuenta e identidad pública</h2>
+        <p class="panel-eleve__meta">
+          El correo se mantiene privado para acceso; en tu tarjeta visible se mostrará tu nickname.
+        </p>
+
+        <div class="panel-eleve__campo">
+          <label class="panel-eleve__label" for="config-nickname">Nickname (atleta / artista)</label>
+          <input
+            id="config-nickname"
+            class="panel-eleve__input"
+            type="text"
+            maxlength="40"
+            value="{{ $nickname ?? '' }}"
+            placeholder="Ej. @emily.eleve"
+          >
+        </div>
+
+        <div class="panel-eleve__campo">
+          <label class="panel-eleve__label" for="config-nombre">Nombre completo</label>
+          <input
+            id="config-nombre"
+            class="panel-eleve__input"
+            type="text"
+            value="{{ $user->name }}"
+          >
+        </div>
+
+        <div class="panel-eleve__campo">
+          <label class="panel-eleve__label" for="config-email">Correo electrónico</label>
+          <input
+            id="config-email"
+            class="panel-eleve__input"
+            type="email"
+            value="{{ $user->email }}"
+          >
+        </div>
+
+        <p class="panel-eleve__meta" style="margin-top:0.85rem;">
+          Vista previa instantánea activa; falta conectar la ruta/controlador `PATCH /mi-cuenta` para persistir estos cambios en base de datos.
+        </p>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  const tabs = document.querySelectorAll('.panel-eleve__tab');
+  const panels = document.querySelectorAll('.panel-eleve__tabpanel');
+  if (tabs.length && panels.length) {
+    const activar = (key) => {
+      tabs.forEach((tab) => {
+        tab.setAttribute('aria-selected', tab.dataset.tab === key ? 'true' : 'false');
+      });
+      let destino = null;
+      panels.forEach((panel) => {
+        const visible = panel.dataset.panel === key;
+        panel.hidden = !visible;
+        if (visible) destino = panel;
+      });
+      if (destino && window.matchMedia('(max-width: 860px)').matches) {
+        destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', () => activar(tab.dataset.tab)));
+  }
+
+  const nivelBtns = document.querySelectorAll('[data-nivel]');
+  nivelBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      nivelBtns.forEach((b) => b.classList.remove('panel-eleve__pill-btn--activo'));
+      btn.classList.add('panel-eleve__pill-btn--activo');
+    });
+  });
+
+  const bindContador = (inputId, counterId, max) => {
+    const el = document.getElementById(inputId);
+    const out = document.getElementById(counterId);
+    if (!el || !out) return;
+    const sync = () => { out.textContent = `${el.value.length}/${max}`; };
+    el.addEventListener('input', sync);
+    sync();
+  };
+  bindContador('frase-representativa', 'contador-frase', 150);
+  bindContador('trayectoria-perfil', 'contador-trayectoria', 1000);
+
+  const vaultInput = document.getElementById('vault-archivo');
+  const vaultNombre = document.getElementById('vault-archivo-nombre');
+  const vaultPreview = document.getElementById('vault-preview');
+  if (vaultInput && vaultNombre && vaultPreview) {
+    vaultInput.addEventListener('change', () => {
+      const file = vaultInput.files && vaultInput.files[0];
+      vaultPreview.innerHTML = '';
+      if (!file) {
+        vaultNombre.textContent = 'Sin archivo seleccionado';
+        return;
+      }
+      vaultNombre.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
+      const url = URL.createObjectURL(file);
+      if (file.type.startsWith('image/')) {
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = 'Vista previa de rutina';
+        img.style.maxWidth = '100%';
+        img.style.maxHeight = '220px';
+        img.style.borderRadius = '10px';
+        vaultPreview.appendChild(img);
+      } else if (file.type.startsWith('video/')) {
+        const vid = document.createElement('video');
+        vid.src = url;
+        vid.controls = true;
+        vid.style.maxWidth = '100%';
+        vid.style.maxHeight = '220px';
+        vid.style.borderRadius = '10px';
+        vaultPreview.appendChild(vid);
+      }
+    });
+  }
+
+  const nickInput = document.getElementById('config-nickname');
+  const nickVisible = document.getElementById('perfil-nickname-visible');
+  if (nickInput && nickVisible) {
+    nickInput.addEventListener('input', () => {
+      const limpio = nickInput.value.trim().replace(/^@+/, '');
+      nickVisible.textContent = limpio ? '@' + limpio : 'Sin nickname artístico aún';
+    });
+  }
+})();
+</script>
 @endsection
