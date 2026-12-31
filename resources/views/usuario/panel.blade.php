@@ -48,9 +48,9 @@
     <aside class="panel-eleve__sidebar" aria-label="Resumen de cuenta">
       <div class="panel-eleve__card">
         <div class="panel-eleve__perfil">
-          <div class="panel-eleve__avatar" aria-hidden="true">{{ $iniciales ?: 'CE' }}</div>
+          <div class="panel-eleve__avatar" id="perfil-avatar-visible" aria-hidden="true">{{ $iniciales ?: 'CE' }}</div>
           <div>
-            <h1 class="panel-eleve__nombre">{{ $user->name }}</h1>
+            <h1 class="panel-eleve__nombre" id="perfil-nombre-visible">{{ $user->name }}</h1>
             <p class="panel-eleve__meta" id="perfil-nickname-visible">
               {{ $nickname ? '@' . ltrim($nickname, '@') : 'Sin nickname artístico aún' }}
             </p>
@@ -221,48 +221,60 @@
         </p>
       </div>
 
-      <div class="panel-eleve__card panel-eleve__tabpanel" data-panel="configuracion" hidden>
+            <div class="panel-eleve__card panel-eleve__tabpanel" data-panel="configuracion" hidden>
         <p class="panel-eleve__eyebrow">Configuración</p>
         <h2 class="panel-eleve__subtitulo">Cuenta e identidad pública</h2>
         <p class="panel-eleve__meta">
           El correo se mantiene privado para acceso; en tu tarjeta visible se mostrará tu nickname.
         </p>
 
-        <div class="panel-eleve__campo">
-          <label class="panel-eleve__label" for="config-nickname">Nickname (atleta / artista)</label>
-          <input
-            id="config-nickname"
-            class="panel-eleve__input"
-            type="text"
-            maxlength="40"
-            value="{{ $nickname ?? '' }}"
-            placeholder="Ej. @emily.eleve"
-          >
-        </div>
+        @if ($errors->any())
+          <div class="legal-bloque" role="alert" style="margin-top:0.75rem;">
+            <p>{{ $errors->first() }}</p>
+          </div>
+        @endif
 
-        <div class="panel-eleve__campo">
-          <label class="panel-eleve__label" for="config-nombre">Nombre completo</label>
-          <input
-            id="config-nombre"
-            class="panel-eleve__input"
-            type="text"
-            value="{{ $user->name }}"
-          >
-        </div>
+        <form method="POST" action="{{ route('panel.cuenta.update') }}">
+          @csrf
+          @method('PATCH')
 
-        <div class="panel-eleve__campo">
-          <label class="panel-eleve__label" for="config-email">Correo electrónico</label>
-          <input
-            id="config-email"
-            class="panel-eleve__input"
-            type="email"
-            value="{{ $user->email }}"
-          >
-        </div>
+          <div class="panel-eleve__campo">
+            <label class="panel-eleve__label" for="config-nickname">Nickname (atleta / artista)</label>
+            <input id="config-nickname" name="nickname" class="panel-eleve__input" type="text" maxlength="40" value="{{ old('nickname', $nickname ?? '') }}" placeholder="Ej. @emily.eleve">
+          </div>
 
-        <p class="panel-eleve__meta" style="margin-top:0.85rem;">
-          Vista previa instantánea activa; falta conectar la ruta/controlador `PATCH /mi-cuenta` para persistir estos cambios en base de datos.
-        </p>
+          <div class="panel-eleve__campo">
+            <label class="panel-eleve__label" for="config-nombre">Nombre completo</label>
+            <input id="config-nombre" name="name" class="panel-eleve__input" type="text" required value="{{ old('name', $user->name) }}">
+          </div>
+
+          <div class="panel-eleve__campo">
+            <label class="panel-eleve__label" for="config-email">Correo electrónico</label>
+            <input id="config-email" name="email" class="panel-eleve__input" type="email" required value="{{ old('email', $user->email) }}">
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--borde, #244844);margin:1.1rem 0;">
+          <p class="panel-eleve__eyebrow">Cambiar contraseña (opcional)</p>
+
+          <div class="panel-eleve__campo">
+            <label class="panel-eleve__label" for="config-current-password">Contraseña actual</label>
+            <input id="config-current-password" name="current_password" class="panel-eleve__input" type="password" autocomplete="current-password">
+          </div>
+
+          <div class="panel-eleve__campo">
+            <label class="panel-eleve__label" for="config-password">Nueva contraseña</label>
+            <input id="config-password" name="password" class="panel-eleve__input" type="password" autocomplete="new-password">
+          </div>
+
+          <div class="panel-eleve__campo">
+            <label class="panel-eleve__label" for="config-password-confirmation">Confirmar nueva contraseña</label>
+            <input id="config-password-confirmation" name="password_confirmation" class="panel-eleve__input" type="password" autocomplete="new-password">
+          </div>
+
+          <div style="margin-top:1.1rem;">
+            <button class="btn-club btn-club--primario" type="submit">Guardar cambios</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -292,7 +304,7 @@
 
   const nivelBtns = document.querySelectorAll('[data-nivel]');
   nivelBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', () => { sessionStorage.setItem('eleve_panel_tab', btn.dataset.tab || '');
       nivelBtns.forEach((b) => b.classList.remove('panel-eleve__pill-btn--activo'));
       btn.classList.add('panel-eleve__pill-btn--activo');
     });
@@ -353,3 +365,46 @@
 })();
 </script>
 @endsection
+
+<script>
+/* Persistir pestaña activa en /mi-cuenta */
+document.addEventListener('DOMContentLoaded', () => {
+  const tabs = Array.from(document.querySelectorAll('[data-tab]'));
+  const panels = Array.from(document.querySelectorAll('[data-panel]'));
+  if (!tabs.length || !panels.length) return;
+
+  const activateTab = (tabName) => {
+    if (!tabName) return;
+    const targetBtn = tabs.find(t => t.dataset.tab === tabName);
+    if (!targetBtn) return;
+
+    tabs.forEach(t => {
+      const active = t === targetBtn;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    panels.forEach(panel => {
+      panel.hidden = panel.dataset.panel !== tabName;
+    });
+    sessionStorage.setItem('eleve_panel_tab', tabName);
+  };
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      sessionStorage.setItem('eleve_panel_tab', btn.dataset.tab || '');
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const hasErrors = {{ $errors->any() ? 'true' : 'false' }};
+  const initialTab =
+    params.get('tab') ||
+    window.location.hash.replace(/^#/, '') ||
+    (hasErrors ? 'configuracion' : '') ||
+    sessionStorage.getItem('eleve_panel_tab');
+
+  if (initialTab) {
+    setTimeout(() => activateTab(initialTab), 0);
+  }
+});
+</script>

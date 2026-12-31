@@ -87,6 +87,36 @@ Route::middleware('auth')->group(function () {
         return view('usuario.panel', ['user' => Auth::user()]);
     })->name('panel.usuario');
 
+    Route::patch('/mi-cuenta', function (Illuminate\Http\Request $request) {
+        $user = $request->user();
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'nickname' => ['nullable', 'string', 'max:40'],
+            'email' => ['required', 'email', 'max:150', 'unique:users,email,' . $user->id],
+            'current_password' => ['nullable', 'required_with:password', 'current_password'],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $nick = isset($data['nickname']) ? ltrim(trim($data['nickname']), '@') : null;
+
+        $user->forceFill([
+            'name' => trim($data['name']),
+            'nickname' => $nick ?: null,
+            'email' => trim($data['email']),
+        ]);
+
+        if (!empty($data['password'])) {
+            $user->forceFill([
+                'password' => Illuminate\Support\Facades\Hash::make($data['password']),
+            ]);
+        }
+
+        $user->save();
+
+        return redirect()->route('panel.usuario', ['tab' => 'configuracion'])->with('estado_panel', 'Cambios de cuenta guardados correctamente.');
+    })->name('panel.cuenta.update');
+
     Route::post('/mi-cuenta/vault', function (Illuminate\Http\Request $request) {
         $data = $request->validate([
             'archivo' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,mp4', 'max:256000'],
