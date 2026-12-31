@@ -194,6 +194,14 @@
 
           <div id="vault-preview" class="panel-eleve__meta" style="margin-top:0.85rem;"></div>
 
+          <label class="panel-eleve__check" style="margin-top:0.9rem;text-align:left;">
+            <input type="checkbox" name="acepta_terminos_vault" value="1" required>
+            <span>
+              Acepto subir este contenido a internet bajo habeas data (Ley 1581 de 2012), que el club adquiere los derechos definidos y que el retiro requiere solicitud formal a elevepoleclub@gmail.com.
+              <a href="{{ route('vault.terminos') }}" target="_blank" rel="noopener">Ver términos</a>.
+            </span>
+          </label>
+
           <div style="margin-top:1rem;">
             <button class="btn-club btn-club--primario" type="submit">Subir al vault</button>
           </div>

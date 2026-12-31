@@ -58,6 +58,7 @@ Route::post('/menores-de-edad/enviar', function (Illuminate\Http\Request $reques
 Route::view('/acceso/usuario', 'acceso')->name('acceso.usuario');
 Route::view('/acceso/administrativo', 'acceso')->name('acceso.admin');
 
+Route::view('/vault/terminos', 'vault-terminos')->name('vault.terminos');
 Route::view('/login', 'auth.login')->name('login');
 Route::post('/login', function (Illuminate\Http\Request $request) {
     $credentials = $request->validate([
@@ -90,6 +91,7 @@ Route::middleware('auth')->group(function () {
         $data = $request->validate([
             'archivo' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,mp4', 'max:256000'],
             'titulo'  => ['nullable', 'string', 'max:120'],
+            'acepta_terminos_vault' => ['accepted'],
         ]);
 
         $user = $request->user();
