@@ -32,9 +32,7 @@
         <p class="card-atleta__cita">“{{ $atleta->cita }}”</p>
       @endif
       <div class="card-atleta__datos">
-        <span class="card-atleta__puntaje-label">Puntaje
-          @if ($atleta->puntaje)<strong>{{ number_format($atleta->puntaje, 2, ',', '.') }} pts</strong>@endif
-        </span>
+        @if ($atleta->puntaje)<span class="card-atleta__puntaje-label">Puntaje <strong>{{ number_format($atleta->puntaje, 2, ',', '.') }} pts</strong></span>@endif
         <span class="card-atleta__estado">✓ {{ $atleta->estado }}</span>
       </div>
       <span class="card-atleta__ver">Ver perfil →</span>

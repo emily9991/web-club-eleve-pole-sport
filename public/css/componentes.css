@@ -314,3 +314,5 @@ section.stats.stats--tarjeta .stats__label{ font-size:.8125rem; font-weight:400;
 .jueces__nombre{font-weight:700;font-size:1.2rem}
 .jueces__rol{color:var(--color-secundario)}
 @media (min-width:992px){.jueces{padding:0 44px}}
+.stats--tarjeta .stats__item + .stats__item{border-left:1px solid rgba(72,209,204,.35)}
+.card-atleta__estado{margin-left:auto}

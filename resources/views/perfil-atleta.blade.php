@@ -35,10 +35,12 @@
     @endif
 
     <dl class="ficha__metricas">
+      @if ($atleta->puntaje)
       <div class="ficha__metrica">
         <dt>Puntaje</dt>
         <dd>{{ $atleta->puntaje ? number_format($atleta->puntaje, 2, ',', '.') . ' pts' : 'Por definir' }}</dd>
       </div>
+      @endif
       <div class="ficha__metrica">
         <dt>División</dt>
         <dd>{{ $categoria }}</dd>
