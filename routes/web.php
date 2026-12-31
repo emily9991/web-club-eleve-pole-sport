@@ -60,12 +60,22 @@ Route::view('/acceso/administrativo', 'acceso')->name('acceso.admin');
 
 Route::view('/login', 'auth.login')->name('login');
 Route::post('/login', function (Illuminate\Http\Request $request) {
-    $request->validate([
-        'email' => ['required', 'email', 'max:150'],
+    $credentials = $request->validate([
+        'email'    => ['required', 'email', 'max:150'],
         'password' => ['required', 'string'],
-        'remember' => ['nullable', 'boolean'],
     ]);
-    return back()->withInput()->with('estado_login', 'Credenciales validadas. Conecta aquí Auth::attempt() en tu controlador.');
+
+    if (! Illuminate\Support\Facades\Auth::attempt($credentials, $request->boolean('remember'))) {
+        return back()
+            ->withInput($request->only('email', 'remember'))
+            ->withErrors([
+                'email' => 'No pudimos iniciar sesión: revisa tu correo o contraseña.',
+            ]);
+    }
+
+    $request->session()->regenerate();
+
+    return redirect()->intended(route('panel.usuario'));
 })->name('login.store');
 
 Route::get('/registro', [RegistroUsuarioController::class, 'create'])->name('register');

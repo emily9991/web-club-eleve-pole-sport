@@ -12,13 +12,7 @@
     Ingresa con tu cuenta de <strong>Club Deportivo Elevé Pole Club</strong>.
   </p>
 
-  @if (session('estado_login'))
-    <div class="legal-bloque" role="status">
-      <p>{{ session('estado_login') }}</p>
-    </div>
-  @endif
-
-  @if ($errors->any())
+@if ($errors->any())
     <div class="legal-bloque" role="alert">
       <ul>
         @foreach ($errors->all() as $error)
