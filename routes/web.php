@@ -138,3 +138,234 @@ Route::middleware('auth')->group(function () {
         return redirect()->route('login');
     })->name('logout');
 });
+
+Route::get('/acceso/registro-llave', function () {
+    return view('admin.registro-llave');
+})->name('admin.llave.registro');
+
+Route::post('/acceso/registro-llave', function (Illuminate\Http\Request $request) {
+    $data = $request->validate([
+        'llave' => ['required', 'string', 'max:64'],
+        'name' => ['required', 'string', 'max:120'],
+        'email' => ['required', 'email', 'max:150', 'unique:users,email'],
+        'documento_identidad' => ['nullable', 'string', 'max:30'],
+        'password' => ['required', 'string', 'min:8', 'confirmed'],
+    ]);
+
+    $raw = strtoupper(trim($data['llave']));
+    $hash = hash('sha256', $raw);
+
+    $keyRow = Illuminate\Support\Facades\DB::table('admin_invite_keys')
+        ->where('token_hash', $hash)
+        ->whereNull('usado_en')
+        ->whereNull('revocada_en')
+        ->first();
+
+    if (!$keyRow || ($keyRow->expira_en && now()->greaterThan($keyRow->expira_en))) {
+        return back()->withInput()->withErrors(['llave' => 'La llave/credencial no es válida, ya fue usada o expiró.']);
+    }
+
+    if ($keyRow->email_restringido && strcasecmp($keyRow->email_restringido, $data['email']) !== 0) {
+        return back()->withInput()->withErrors(['email' => 'Esta llave está restringida a otro correo.']);
+    }
+
+    $user = App\Models\User::create([
+        'name' => trim($data['name']),
+        'email' => trim($data['email']),
+        'password' => Illuminate\Support\Facades\Hash::make($data['password']),
+        'admin_role' => $keyRow->rol_asignado,
+        'invited_by_user_id' => $keyRow->creado_por,
+    ]);
+
+    if (Illuminate\Support\Facades\Schema::hasColumn('users', 'documento_identidad') && !empty($data['documento_identidad'])) {
+        $user->forceFill(['documento_identidad' => trim($data['documento_identidad'])])->save();
+    }
+
+    Illuminate\Support\Facades\DB::table('admin_invite_keys')
+        ->where('id', $keyRow->id)
+        ->update(['usado_por' => $user->id, 'usado_en' => now(), 'updated_at' => now()]);
+
+    Illuminate\Support\Facades\Auth::login($user);
+    $request->session()->regenerate();
+
+    return redirect()->route('admin.panel')->with('estado_admin', 'Cuenta administrativa creada con rol ' . $user->admin_role . '.');
+})->name('admin.llave.store');
+
+Route::middleware(['auth'])->prefix('admin')->group(function () {
+    Route::get('/', function (Illuminate\Http\Request $request) {
+        abort_unless(Illuminate\Support\Facades\Gate::forUser($request->user())->allows('admin.panel'), 403);
+
+        $tarjetas = Illuminate\Support\Facades\DB::table('secciones_tarjetas')
+            ->orderBy('seccion')->orderBy('orden')->orderBy('id')->get();
+        $modulos = Illuminate\Support\Facades\DB::table('panel_usuario_modulos')
+            ->orderBy('orden')->orderBy('id')->get();
+        $usuarios = App\Models\User::orderByDesc('id')->limit(50)->get();
+        $llaves = Illuminate\Support\Facades\DB::table('admin_invite_keys')
+            ->orderByDesc('id')->limit(30)->get();
+        $logsReset = Illuminate\Support\Facades\DB::table('admin_password_reset_logs')
+            ->orderByDesc('id')->limit(20)->get();
+
+        return view('admin.panel', compact('tarjetas', 'modulos', 'usuarios', 'llaves', 'logsReset'));
+    })->name('admin.panel');
+
+    Route::post('/tarjetas', function (Illuminate\Http\Request $request) {
+        abort_unless(Illuminate\Support\Facades\Gate::forUser($request->user())->allows('admin.tarjetas.gestionar'), 403);
+        $data = $request->validate([
+            'seccion' => ['required', 'in:inicio,atletas,eventos,galeria'],
+            'titulo' => ['required', 'string', 'max:140'],
+            'subtitulo' => ['nullable', 'string', 'max:255'],
+            'imagen_url' => ['nullable', 'string', 'max:255'],
+            'cta_texto' => ['nullable', 'string', 'max:60'],
+            'cta_url' => ['nullable', 'string', 'max:255'],
+            'orden' => ['nullable', 'integer', 'min:0', 'max:999'],
+        ]);
+        Illuminate\Support\Facades\DB::table('secciones_tarjetas')->insert([
+            'seccion' => $data['seccion'],
+            'titulo' => $data['titulo'],
+            'subtitulo' => $data['subtitulo'] ?? null,
+            'imagen_url' => $data['imagen_url'] ?? null,
+            'cta_texto' => $data['cta_texto'] ?? null,
+            'cta_url' => $data['cta_url'] ?? null,
+            'orden' => $data['orden'] ?? 0,
+            'activa' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        return redirect()->route('admin.panel', ['tab' => 'tarjetas'])->with('estado_admin', 'Tarjeta creada.');
+    })->name('admin.tarjetas.store');
+
+    Route::patch('/tarjetas/{id}', function (Illuminate\Http\Request $request, int $id) {
+        abort_unless(Illuminate\Support\Facades\Gate::forUser($request->user())->allows('admin.tarjetas.gestionar'), 403);
+        $data = $request->validate([
+            'titulo' => ['required', 'string', 'max:140'],
+            'subtitulo' => ['nullable', 'string', 'max:255'],
+            'cta_texto' => ['nullable', 'string', 'max:60'],
+            'cta_url' => ['nullable', 'string', 'max:255'],
+            'orden' => ['nullable', 'integer', 'min:0', 'max:999'],
+            'activa' => ['nullable', 'boolean'],
+        ]);
+        Illuminate\Support\Facades\DB::table('secciones_tarjetas')->where('id', $id)->update([
+            'titulo' => $data['titulo'],
+            'subtitulo' => $data['subtitulo'] ?? null,
+            'cta_texto' => $data['cta_texto'] ?? null,
+            'cta_url' => $data['cta_url'] ?? null,
+            'orden' => $data['orden'] ?? 0,
+            'activa' => $request->boolean('activa'),
+            'updated_at' => now(),
+        ]);
+        return redirect()->route('admin.panel', ['tab' => 'tarjetas'])->with('estado_admin', 'Tarjeta actualizada.');
+    })->name('admin.tarjetas.update');
+
+        Route::post('/panel-usuario/modulos', function (Illuminate\Http\Request $request) {
+        abort_unless($request->user()?->admin_role === 'super_admin', 403);
+        $data = $request->validate([
+            'clave' => ['required', 'alpha_dash', 'max:40', 'unique:panel_usuario_modulos,clave'],
+            'etiqueta' => ['required', 'string', 'max:80'],
+            'orden' => ['nullable', 'integer', 'min:0', 'max:999'],
+        ]);
+        Illuminate\Support\Facades\DB::table('panel_usuario_modulos')->insert([
+            'clave' => strtolower(trim($data['clave'])),
+            'etiqueta' => trim($data['etiqueta']),
+            'orden' => $data['orden'] ?? 10,
+            'habilitado' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        return redirect()->route('admin.panel', ['tab' => 'modulos'])
+            ->with('estado_admin', 'Módulo creado para /mi-cuenta.');
+    })->name('admin.modulos.store');
+
+Route::patch('/panel-usuario/modulos', function (Illuminate\Http\Request $request) {
+        abort_unless($request->user()?->admin_role === 'super_admin', 403);
+        abort_unless(Illuminate\Support\Facades\Gate::forUser($request->user())->allows('admin.panel-usuario.configurar'), 403);
+        $habilitados = $request->input('habilitados', []);
+        $ordenes = $request->input('ordenes', []);
+        foreach ($ordenes as $clave => $orden) {
+            Illuminate\Support\Facades\DB::table('panel_usuario_modulos')
+                ->where('clave', $clave)
+                ->update([
+                    'orden' => (int) $orden,
+                    'habilitado' => in_array($clave, $habilitados, true),
+                    'updated_at' => now(),
+                ]);
+        }
+        return redirect()->route('admin.panel', ['tab' => 'modulos'])->with('estado_admin', 'Módulos de /mi-cuenta guardados.');
+    })->name('admin.modulos.update');
+
+    Route::post('/usuarios/{id}/recuperacion-password', function (Illuminate\Http\Request $request, int $id) {
+        abort_unless(Illuminate\Support\Facades\Gate::forUser($request->user())->allows('admin.usuarios.reset'), 403);
+        $usuario = App\Models\User::findOrFail($id);
+        $status = Illuminate\Support\Facades\Password::broker()->sendResetLink(['email' => $usuario->email]);
+
+        Illuminate\Support\Facades\DB::table('admin_password_reset_logs')->insert([
+            'admin_id' => $request->user()->id,
+            'user_id' => $usuario->id,
+            'email' => $usuario->email,
+            'enviado_en' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->route('admin.panel', ['tab' => 'usuarios'])
+            ->with('estado_admin', 'Enlace de recuperación enviado a ' . $usuario->email . ' (' . $status . ').');
+    })->name('admin.usuarios.reset');
+
+    Route::post('/llaves', function (Illuminate\Http\Request $request) {
+        abort_unless(Illuminate\Support\Facades\Gate::forUser($request->user())->allows('admin.llaves.gestionar'), 403);
+        $data = $request->validate([
+            'rol_asignado' => ['required', 'in:co_admin,operador'],
+            'email_restringido' => ['nullable', 'email', 'max:150'],
+            'dias_vigencia' => ['nullable', 'integer', 'min:1', 'max:30'],
+        ]);
+
+        $rawKey = 'ELV-' . strtoupper(Illuminate\Support\Str::random(18));
+        Illuminate\Support\Facades\DB::table('admin_invite_keys')->insert([
+            'token_hash' => hash('sha256', $rawKey),
+            'prefijo_visible' => substr($rawKey, 0, 9),
+            'rol_asignado' => $data['rol_asignado'],
+            'email_restringido' => $data['email_restringido'] ?? null,
+            'creado_por' => $request->user()->id,
+            'expira_en' => now()->addDays($data['dias_vigencia'] ?? 7),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->route('admin.panel', ['tab' => 'llaves'])
+            ->with('llave_generada', $rawKey)
+            ->with('estado_admin', 'Llave de un solo uso generada (cópiala ahora, no se volverá a mostrar).');
+    })->name('admin.llaves.store');
+
+    Route::post('/llaves/{id}/revocar', function (Illuminate\Http\Request $request, int $id) {
+        abort_unless(Illuminate\Support\Facades\Gate::forUser($request->user())->allows('admin.llaves.gestionar'), 403);
+        Illuminate\Support\Facades\DB::table('admin_invite_keys')
+            ->where('id', $id)->whereNull('usado_en')
+            ->update(['revocada_en' => now(), 'updated_at' => now()]);
+        return redirect()->route('admin.panel', ['tab' => 'llaves'])->with('estado_admin', 'Llave revocada.');
+    })->name('admin.llaves.revoke');
+});
+
+Route::get('/admin/login', function (Illuminate\Http\Request $request) {
+    if ($request->user() && Illuminate\Support\Facades\Gate::forUser($request->user())->allows('admin.panel')) {
+        return redirect()->route('admin.panel');
+    }
+    return view('admin.login');
+})->name('admin.login');
+
+Route::post('/admin/login', function (Illuminate\Http\Request $request) {
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required', 'string'],
+    ]);
+
+    if (!Illuminate\Support\Facades\Auth::attempt($credentials, $request->boolean('remember'))) {
+        return back()->withInput()->withErrors(['email' => 'Correo o contraseña incorrectos.']);
+    }
+
+    $request->session()->regenerate();
+
+    if (!Illuminate\Support\Facades\Gate::forUser($request->user())->allows('admin.panel')) {
+        return redirect()->route('panel.usuario')->with('estado_panel', 'Tu cuenta no tiene rol administrativo.');
+    }
+
+    return redirect()->route('admin.panel');
+})->name('admin.login.store');

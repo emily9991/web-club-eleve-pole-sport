@@ -48,7 +48,7 @@
       </p>
 
       <div class="acceso-tarjeta__acciones">
-        <a class="btn-club btn-club--enlace" href="{{ Route::has('admin.login') ? route('admin.login') : url('/acceso/administrativo') }}">
+        <a class="btn-club btn-club--enlace" href="{{ route('admin.login') }}">
           Entrar al panel admin
         </a>
       </div>
