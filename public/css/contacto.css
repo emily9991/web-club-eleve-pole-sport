@@ -117,3 +117,58 @@
   flex-basis: 100%;
   margin: 0;
 }
+
+/* Formulario destacado */
+main form{padding:24px 18px;border-radius:22px}
+main form{border:1px solid rgba(72,209,204,.3)}
+main form{border-top:5px solid var(--color-acento)}
+main form{background:linear-gradient(160deg,#153231,#0c1f1e)}
+main form{box-shadow:0 14px 34px rgba(0,0,0,.4)}
+main form label{font-weight:700}
+main form input:not([type=checkbox]),
+main form select,
+main form textarea{
+  border:1px solid rgba(72,209,204,.6);
+  border-radius:14px;
+  background:#071716;
+  color:#fff;
+}
+main form input:focus,
+main form select:focus,
+main form textarea:focus{
+  outline:3px solid var(--color-acento);
+  outline-offset:2px;
+}
+main form input[type=checkbox]{accent-color:var(--color-acento)}
+main form button[type=submit]{
+  width:100%;
+  min-height:54px;
+  border:0;
+  border-radius:999px;
+  background:var(--color-acento);
+  color:#071716;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+/* Tarjeta centrada de canales */
+main :has(> h2 + ul a[href^="mailto:"]){
+  text-align:center;
+  padding:22px 16px;
+  margin-block:24px;
+  background:#122424;
+  border:1px solid rgba(72,209,204,.3);
+  border-radius:18px;
+}
+main h2:has(+ ul a[href^="mailto:"]){
+  border-image:linear-gradient(90deg,
+    rgba(72,209,204,.25) calc(50% - 32px),
+    var(--color-acento) calc(50% - 32px),
+    var(--color-acento) calc(50% + 32px),
+    rgba(72,209,204,.25) calc(50% + 32px)) 1;
+}
+main h2 + ul:has(a[href^="mailto:"]){
+  list-style:none;
+  padding:0;
+  margin:0;
+}

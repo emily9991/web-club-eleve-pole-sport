@@ -422,3 +422,14 @@ main .galeria__grid .galeria__tarjeta .galeria__item img{display:block;width:100
 @media (min-width:992px){.vitrinas{column-gap:40px}.vitrinas .unete__titulo{font-size:2rem}.vitrinas__texto p{font-size:1.1rem}.vitrinas__texto{align-self:end}.vitrinas__marco{grid-column:2;grid-row:1/span 2;max-width:380px;width:100%}.vitrinas__botones{grid-column:1;grid-row:2;align-self:start}}
 .historia__portada{display:block;width:100%;height:auto}
 .historia__portada{margin:16px 0;border-radius:16px}
+
+/* Separadores de títulos */
+main h1, main h2{
+  padding-bottom:12px;
+  margin-bottom:18px;
+  border-bottom:2px solid;
+  border-image:linear-gradient(90deg,
+    var(--color-acento) 64px,
+    rgba(72,209,204,.25) 64px) 1;
+}
+main section + section{margin-top:28px}
