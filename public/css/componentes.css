@@ -316,3 +316,30 @@ section.stats.stats--tarjeta .stats__label{ font-size:.8125rem; font-weight:400;
 @media (min-width:992px){.jueces{padding:0 44px}}
 .stats--tarjeta .stats__item + .stats__item{border-left:1px solid rgba(72,209,204,.35)}
 .card-atleta__estado{margin-left:auto}
+
+/* Tarjetas de eventos */
+.card-evento{display:flex;flex-direction:column;gap:12px;padding:24px;background:linear-gradient(160deg,#162d2d,#0f2121);border:1px solid rgba(72,209,204,.2);border-radius:16px;transition:border-color .2s}
+.card-evento:hover{border-color:rgba(72,209,204,.6)}
+.card-evento__etiquetas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.card-evento__tipo{order:-1;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-secundario)}
+.card-evento .card-evento__badge{align-self:flex-start;padding:4px 12px;border-radius:999px;font-size:.75rem}
+.card-evento .card-evento__badge--info{background:rgba(61,179,113,.15);border:1px solid #3db371;color:#8fe3b4}
+.card-evento .card-evento__badge--cerrado{background:transparent;border:1px solid rgba(255,153,51,.55);color:#ffb366}
+.card-evento__nombre{margin:0;font-size:1.35rem;line-height:1.3}
+.card-evento__descripcion{margin:0;opacity:.85}
+.card-evento__meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.card-evento__meta [aria-hidden="true"]{display:none}
+.card-evento__enlace{display:flex;justify-content:center;align-items:center;min-height:44px;border:1px solid var(--color-secundario);border-radius:999px;color:var(--color-secundario);font-weight:700;text-decoration:none}
+.card-evento__enlace:hover,.card-evento__enlace:focus-visible{background:var(--color-secundario);color:#071716}
+
+/* Mismo estilo en las demás tarjetas */
+.card-atleta,.jueces__tarjeta,.stats--tarjeta,.ficha__metrica,.ficha__seccion--caja{background:linear-gradient(160deg,#162d2d,#0f2121);border:1px solid rgba(72,209,204,.2);border-radius:16px}
+.card-atleta,.jueces__tarjeta{transition:border-color .2s}
+.card-atleta:hover,.jueces__tarjeta:hover{border-color:rgba(72,209,204,.6)}
+
+/* Inicio: alineación, títulos y columnas */
+main .cuadro-honor,main .eventos-preview,main .galeria-preview{box-sizing:border-box;width:100%;max-width:1200px;margin-inline:auto;padding-inline:16px}
+main .destacadas__titulo,main .eventos-preview__titulo,main .galeria-preview__titulo{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;text-transform:uppercase;margin-bottom:20px}
+main .cuadro-honor__lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+main .eventos-preview__lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+main .eventos-preview__lista .card-evento{margin:0}

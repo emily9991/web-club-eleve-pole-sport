@@ -38,8 +38,10 @@
           <h3 class="card-evento__nombre">{{ $evento->nombre }}</h3>
           @if ($evento->inscripciones_abiertas)
             <span class="card-evento__badge card-evento__badge--info">Inscripciones abiertas</span>
+          @elseif ($evento->tipo !== 'Invitación')
+            <span class="card-evento__badge card-evento__badge--cerrado">Inscripciones por confirmar</span>
           @else
-            <span class="card-evento__badge card-evento__badge--cerrado">Inscripciones cerradas</span>
+            <span class="card-evento__badge card-evento__badge--info">Participación libre</span>
           @endif
         </div>
       @empty

@@ -16,4 +16,5 @@
       @endforelse
     </div>
   </section>
+  @include('partials.participaciones')
 @endsection

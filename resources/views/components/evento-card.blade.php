@@ -4,8 +4,10 @@
   <div class="card-evento__etiquetas">
     @if ($evento->inscripciones_abiertas)
       <span class="card-evento__badge card-evento__badge--info">✓ Inscripciones abiertas</span>
+    @elseif ($evento->tipo !== 'Invitación')
+      <span class="card-evento__badge card-evento__badge--cerrado">Inscripciones por confirmar</span>
     @else
-      <span class="card-evento__badge card-evento__badge--cerrado">✗ Inscripciones cerradas</span>
+      <span class="card-evento__badge card-evento__badge--info">✓ Participación libre</span>
     @endif
     <span class="card-evento__tipo">{{ $evento->tipo }}</span>
   </div>

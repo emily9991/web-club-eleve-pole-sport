@@ -15,7 +15,7 @@
       @if ($evento->inscripciones_abiertas)
         <p class="evento__estado evento__estado--abierto">✓ Inscripciones abiertas</p>
       @else
-        <p class="evento__estado evento__estado--cerrado">✗ Inscripciones cerradas</p>
+        <p class="evento__estado evento__estado--cerrado">Inscripciones por confirmar</p>
       @endif
 
       <ul class="evento__meta">
