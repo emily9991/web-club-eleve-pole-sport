@@ -35,5 +35,37 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   @stack('scripts')
+
+<script>
+(function () {
+  const btn = document.getElementById('btn-tema');
+  const icon = document.getElementById('icono-tema');
+  if (!btn) return;
+  const aplicar = (esClaro) => {
+    if (esClaro) {
+      document.documentElement.setAttribute('data-tema', 'claro');
+      btn.setAttribute('aria-pressed', 'true');
+      btn.setAttribute('aria-label', 'Cambiar a modo oscuro');
+      btn.title = 'Cambiar a modo oscuro';
+      if (icon) icon.className = 'bi bi-moon-stars';
+    } else {
+      document.documentElement.removeAttribute('data-tema');
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', 'Cambiar a modo claro');
+      btn.title = 'Cambiar a modo claro';
+      if (icon) icon.className = 'bi bi-sun';
+    }
+  };
+  let esClaro = false;
+  try { esClaro = localStorage.getItem('eleve_tema') === 'claro'; } catch (e) {}
+  aplicar(esClaro);
+  btn.addEventListener('click', () => {
+    esClaro = document.documentElement.getAttribute('data-tema') !== 'claro';
+    try { localStorage.setItem('eleve_tema', esClaro ? 'claro' : 'oscuro'); } catch (e) {}
+    aplicar(esClaro);
+  });
+})();
+</script>
+
 </body>
 </html>

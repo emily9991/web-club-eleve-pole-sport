@@ -28,7 +28,7 @@
         <a class="btn-club btn-club--primario" href="{{ Route::has('login') ? route('login') : url('/acceso/usuario') }}">
           Iniciar sesión
         </a>
-        <a class="btn-club btn-club--secundario" href="{{ Route::has('register') ? route('register') : route('afiliarte') }}">
+        <a class="btn-club btn-club--secundario" href="{{ Route::has('register') ? route('register') : route('register') }}">
           Crear cuenta
         </a>
       </div>

@@ -19,5 +19,14 @@
     <a class="encabezado__icono" href="{{ route('acceso') }}" aria-label="Acceso de usuarios">
       <i class="bi bi-person" aria-hidden="true"></i>
     </a>
+
+      <button type="button"
+              class="encabezado__icono"
+              id="btn-tema"
+              aria-label="Cambiar a modo claro"
+              aria-pressed="false"
+              title="Cambiar a modo claro">
+        <i class="bi bi-sun" id="icono-tema" aria-hidden="true"></i>
+      </button>
   </div>
 </header>

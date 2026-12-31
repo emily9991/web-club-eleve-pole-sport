@@ -1,5 +1,7 @@
 <?php
-
+use App\Http\Controllers\Auth\RegistroUsuarioController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use App\Http\Controllers\AtletaController;
 use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\EventoController;
@@ -55,3 +57,29 @@ Route::post('/menores-de-edad/enviar', function (Illuminate\Http\Request $reques
 })->name('menores.enviar');
 Route::view('/acceso/usuario', 'acceso')->name('acceso.usuario');
 Route::view('/acceso/administrativo', 'acceso')->name('acceso.admin');
+
+Route::view('/login', 'auth.login')->name('login');
+Route::post('/login', function (Illuminate\Http\Request $request) {
+    $request->validate([
+        'email' => ['required', 'email', 'max:150'],
+        'password' => ['required', 'string'],
+        'remember' => ['nullable', 'boolean'],
+    ]);
+    return back()->withInput()->with('estado_login', 'Credenciales validadas. Conecta aquí Auth::attempt() en tu controlador.');
+})->name('login.store');
+
+Route::get('/registro', [RegistroUsuarioController::class, 'create'])->name('register');
+Route::post('/registro', [RegistroUsuarioController::class, 'store'])->name('register.store');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/mi-cuenta', function () {
+        return view('usuario.panel', ['user' => Auth::user()]);
+    })->name('panel.usuario');
+
+    Route::post('/logout', function (Request $request) {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login');
+    })->name('logout');
+});

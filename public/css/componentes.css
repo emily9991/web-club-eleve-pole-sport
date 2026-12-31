@@ -535,3 +535,25 @@ a.btn-club:hover,
 a.btn-club:focus-visible,
 button.btn-club:hover,
 button.btn-club:focus-visible{transform:translateY(-1px);text-decoration:none;opacity:0.96}
+/* === TEMA CLARO (VERDE MENTA) — BASE === */
+html[data-tema="claro"] {
+  --bg-base: #e2f2ef;
+  --bg-header: #0b3b39;
+  --bg-card: #102725;
+  --bg-card-alt: #142626;
+  --bg-chip: #cde6e1;
+  --borde: #8ec4bc;
+  --texto: #123537;
+  --texto-suave: #3f5f61;
+}
+
+html[data-tema="claro"] body {
+  background-color: var(--bg-base);
+  color: var(--texto);
+}
+
+html[data-tema="claro"] .encabezado,
+html[data-tema="claro"] .encabezado__icono,
+html[data-tema="claro"] .encabezado__icono i {
+  color: #ffffff;
+}
