@@ -433,3 +433,43 @@ main h1, main h2{
     rgba(72,209,204,.25) 64px) 1;
 }
 main section + section{margin-top:28px}
+
+/* Botones de cerrar en celular */
+@media (max-width:991px){
+  button.artista__cerrar,
+  button.lightbox__cerrar{
+    width:32px;
+    height:32px;
+    min-width:0;
+    min-height:0;
+    padding:0;
+    font-size:.9rem;
+    line-height:1;
+  }
+}
+
+/* Bloque de afiliación y pie centrados */
+.unete[aria-labelledby="unete-titulo"],
+.pie{text-align:center}
+.unete[aria-labelledby="unete-titulo"] .unete__boton{
+  margin-inline:auto;
+}
+.unete #unete-titulo{
+  border-image:linear-gradient(90deg,
+    rgba(72,209,204,.25) calc(50% - 32px),
+    var(--color-acento) calc(50% - 32px),
+    var(--color-acento) calc(50% + 32px),
+    rgba(72,209,204,.25) calc(50% + 32px)) 1;
+}
+
+/* Cerrar pegado a la foto en celular */
+@media (max-width:991px){
+  .lightbox{flex-direction:column}
+  .lightbox button.lightbox__cerrar{
+    position:static;
+    align-self:flex-end;
+    flex-shrink:0;
+    margin-bottom:8px;
+  }
+  .lightbox .lightbox__imagen{max-height:80vh}
+}
