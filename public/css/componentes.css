@@ -499,3 +499,23 @@ button.menu-tarjeta--boton:focus-visible{outline:3px solid var(--teal-texto);out
   object-position:center 20%;
   border-radius:10px;
 }
+
+/* Escala tipográfica para páginas legales (Términos y condiciones) */
+.menu-pagina{max-width:720px;margin-inline:auto;padding-bottom:5.5rem}
+.menu-pagina__titulo{font-size:clamp(1.35rem,4.2vw,1.85rem);line-height:1.2}
+.menu-pagina__intro{font-size:clamp(0.92rem,2.7vw,1rem);line-height:1.55}
+.legal-bloque{margin-top:1.35rem}
+.legal-bloque h2{font-size:clamp(1.08rem,3.3vw,1.3rem);line-height:1.3;margin-bottom:0.45rem}
+.legal-bloque p{font-size:clamp(0.92rem,2.7vw,1rem);line-height:1.6}
+
+/* Controles de autorización de menores (alineados a botones del club) */
+.menores-form{margin-top:0.85rem;display:flex;flex-direction:column;gap:0.85rem}
+.menores-archivo{display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem}
+.menores-archivo__input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.menores-archivo__nombre{font-size:0.9rem;opacity:0.88;word-break:break-word}
+.menores-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem}
+.btn-club{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.7rem 1.25rem;border-radius:999px;font-weight:700;font-size:0.92rem;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform 0.15s ease,opacity 0.15s ease}
+.btn-club--primario{background:#ff9900;color:#061617;border-color:#ff9900}
+.btn-club--secundario{background:rgba(15,155,163,0.16);color:#e8fbfc;border-color:rgba(15,155,163,0.65)}
+.btn-club--enlace{background:transparent;color:#5ce1e6;border-color:rgba(92,225,230,0.45)}
+.btn-club:hover{transform:translateY(-1px);opacity:0.95}
