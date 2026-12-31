@@ -210,7 +210,7 @@ body{ padding-bottom:110px; }
 .menu-pagina{ padding:var(--esp-3) var(--esp-2); }
 .menu-pagina__titulo{ font-family:var(--fuente-titulo); font-weight:900; font-size:1.5rem; text-transform:uppercase; letter-spacing:-.6px; margin:0 0 6px; color:var(--texto); }
 .menu-pagina__intro{ font-size:.875rem; color:var(--texto-suave); margin:0 0 var(--esp-3); }
-.menu-pagina__lista{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+.menu-pagina__lista{ list-style:none; margin:0; padding:0; display:grid; gap:20px; }
 
 .menu-tarjeta{
   display:flex; align-items:center; gap:var(--esp-2); padding:var(--esp-2);
