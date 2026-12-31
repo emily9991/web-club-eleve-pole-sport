@@ -1,0 +1,11 @@
+.carrusel-fotos__pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;background:#142626;scrollbar-width:none}
+.carrusel-fotos__item{flex:0 0 100%;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in}
+.carrusel-fotos__item img{width:100%;height:min(70vh,520px);object-fit:contain;display:block}
+.carrusel-fotos__puntos{display:flex;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.carrusel-fotos__puntos button{width:24px;height:24px;border:0;background:none;color:#9bb;cursor:pointer}
+.carrusel-fotos__puntos button[aria-current="true"]{color:var(--color-secundario);font-size:1.6rem}
+.carrusel-fotos__visor{border:0;border-radius:12px;background:#071716;padding:12px;max-width:95vw;text-align:center}
+.carrusel-fotos__visor::backdrop{background:rgba(0,0,0,.85)}
+.carrusel-fotos__visor img{display:block;max-width:90vw;max-height:80vh;margin:0 auto 8px}
+.carrusel-fotos__visor button{min-width:44px;min-height:44px;margin:0 4px;background:none;color:#fff;border:1px solid #48D1CC;border-radius:8px}
+.carrusel-fotos__puntos{align-items:center}

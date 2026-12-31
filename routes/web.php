@@ -25,3 +25,12 @@ Route::get('/eventos/{evento:slug}', [EventoController::class, 'show'])->name('e
 Route::view('/disciplinas', 'disciplinas')->name('disciplinas');
 Route::view('/como-afiliarte', 'como-afiliarte')->name('afiliarte');
 Route::view('/menores', 'menores')->name('menores');
+
+if (app()->isLocal()) {
+    Route::get('/ajustar/{atleta:slug}', fn (\App\Models\Atleta $atleta) => view('ajustar-foto', compact('atleta')));
+    Route::post('/ajustar/{atleta:slug}', function (\Illuminate\Http\Request $r, \App\Models\Atleta $atleta) {
+        $d = $r->validate(['x' => 'required|integer|between:0,100', 'y' => 'required|integer|between:0,100']);
+        $atleta->forceFill(['foto_posicion' => "{$d['x']}% {$d['y']}%"])->save();
+        return back()->with('ok', 'Guardado ✓');
+    });
+}

@@ -305,3 +305,4 @@ section.stats.stats--tarjeta .stats__label{ font-size:.8125rem; font-weight:400;
 .galeria-preview__link{
   display:block; width:fit-content; margin:var(--esp-2) auto 0; text-align:center;
 }
+.ficha__seccion--caja{background:#142626;border:1px solid rgba(72,209,204,.25);border-radius:12px;padding:20px}

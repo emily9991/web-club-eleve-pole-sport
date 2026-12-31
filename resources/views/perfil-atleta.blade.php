@@ -15,7 +15,7 @@
 
     <div class="ficha__media">
       @if ($atleta->foto_portada)
-        <img src="{{ \App\Support\Media::url($atleta->foto_portada) }}"
+        <img src="{{ \App\Support\Media::url($atleta->foto_portada) }}" style="object-position: {{ $atleta->foto_posicion ?? '50% 50%' }}"
              alt="{{ $atleta->nombre }}, atleta de pole sport" class="ficha__foto">
       @else
         <div class="ficha__foto ficha__foto--vacia" role="img" aria-label="{{ $atleta->nombre }}, foto pendiente"></div>
@@ -48,11 +48,9 @@
       </div>
     </dl>
 
-    <a href="{{ route('contacto') }}" class="ficha__contacto"
-       aria-label="Contactar al club por {{ $atleta->nombre }}">Contactar al club</a>
 
     @if ($atleta->biografia)
-      <section class="ficha__seccion" aria-labelledby="sobre-titulo">
+      <section class="ficha__seccion ficha__seccion--caja" aria-labelledby="sobre-titulo">
         <h2 id="sobre-titulo">Sobre {{ $atleta->nombre }}</h2>
         <p>{!! nl2br(e($atleta->biografia)) !!}</p>
         @if (!empty($atleta->especialidades))
@@ -90,13 +88,7 @@
 
     <section class="ficha__seccion" aria-labelledby="mosaico-titulo">
       <h2 id="mosaico-titulo">Galería</h2>
-      @forelse ($atleta->fotos as $foto)
-        @if ($loop->first)<div class="ficha__mosaico">@endif
-        <img src="{{ \App\Support\Media::url($foto->archivo) }}" alt="{{ $foto->descripcion }}" loading="lazy">
-        @if ($loop->last)</div>@endif
-      @empty
-        <p class="ficha__vacio">Pronto subiremos más fotos.</p>
-      @endforelse
+      @includeWhen($atleta->fotos->isNotEmpty(), 'partials.carrusel-fotos', ['fotos' => $atleta->fotos])
     </section>
   </article>
 @endsection
