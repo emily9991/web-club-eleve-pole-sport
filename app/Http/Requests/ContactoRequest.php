@@ -25,6 +25,7 @@ class ContactoRequest extends FormRequest
             'asunto'         => ['nullable', 'string', 'max:150'],
             'mensaje'        => ['required', 'string', 'min:10', 'max:2000'],
             'consentimiento' => ['accepted'],
+            'acepta_avisos'  => ['nullable', 'boolean'],
             'sitio_web'      => ['prohibited'],
         ];
     }

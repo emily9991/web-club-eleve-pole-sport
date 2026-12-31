@@ -145,6 +145,15 @@
         @enderror
       </div>
 
+      <div class="contacto__campo contacto__campo--check">
+        <input type="checkbox" id="acepta_avisos" name="acepta_avisos"
+               value="1" @checked(old('acepta_avisos'))>
+        <label for="acepta_avisos" class="contacto__label">
+          (Opcional) Quiero recibir invitaciones a competencias y eventos del club.
+        </label>
+      </div>
+      <p><a href="{{ route('privacidad') }}">Leer la política de privacidad</a></p>
+
       <div style="position:absolute;left:-9999px;" aria-hidden="true">
         <label for="sitio_web">No llenar este campo</label>
         <input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off">
