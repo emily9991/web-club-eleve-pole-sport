@@ -343,3 +343,11 @@ main .destacadas__titulo,main .eventos-preview__titulo,main .galeria-preview__ti
 main .cuadro-honor__lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 main .eventos-preview__lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
 main .eventos-preview__lista .card-evento{margin:0}
+
+/* Participaciones */
+main section[aria-labelledby="participaciones-titulo"]{box-sizing:border-box;width:100%;max-width:1292px;margin:40px auto;padding-inline:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+#participaciones-titulo,#participaciones-titulo + p{grid-column:1/-1;margin:0}
+#participaciones-titulo{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;text-transform:uppercase}
+section[aria-labelledby="participaciones-titulo"] .ficha__seccion--caja{margin:0!important;padding:24px}
+section[aria-labelledby="participaciones-titulo"] h3{font-size:1.35rem}
+section[aria-labelledby="participaciones-titulo"] strong{color:var(--color-secundario)}
