@@ -24,28 +24,38 @@
     </nav>
 
     <p class="galeria__estado" role="status" aria-live="polite">
-      Mostrando {{ $fotos->count() }} de {{ $total }}
-      {{ $total === 1 ? 'foto' : 'fotos' }}{{ $categoria ? ' en ' . $categorias[$categoria] : '' }}.
+      Mostrando {{ $grupos->count() }} de {{ $total }}
+      {{ $total === 1 ? 'tarjeta' : 'tarjetas' }}{{ $categoria ? ' en ' . $categorias[$categoria] : '' }}.
     </p>
 
     <div class="galeria__grid" id="galeria-grid">
-      @forelse ($fotos as $foto)
-        <button type="button"
-                class="galeria__item {{ $foto->destacada ? 'galeria__item--destacada' : '' }}"
-                data-src="{{ \App\Support\Media::url($foto->archivo) }}"
-                data-alt="{{ $foto->descripcion }}"
-                aria-label="Ampliar foto: {{ $foto->descripcion }}">
-          <img src="{{ \App\Support\Media::url($foto->archivo) }}" alt="" loading="lazy">
-          <span class="galeria__item-label">@foreach (explode(": ", $foto->descripcion, 2) as $linea)<span>{{ $linea }}</span>@endforeach</span>
-        </button>
+      @forelse ($grupos as $grupo)
+        <article class="galeria__tarjeta">
+          <div class="galeria__marco">
+            <div class="galeria__pista">
+              @foreach ($grupo as $foto)
+                <button type="button" class="galeria__item"
+                        data-src="{{ \App\Support\Media::url($foto->archivo) }}"
+                        data-alt="{{ $foto->descripcion }}"
+                        aria-label="Ampliar foto {{ $loop->iteration }} de {{ $loop->count }}: {{ $foto->descripcion }}">
+                  <img src="{{ \App\Support\Media::url($foto->archivo) }}" alt="" loading="lazy">
+                </button>
+              @endforeach
+            </div>
+            @if ($grupo->count() > 1)
+              <button type="button" class="galeria__flecha galeria__flecha--izq" aria-label="Foto anterior">‹</button>
+              <button type="button" class="galeria__flecha galeria__flecha--der" aria-label="Foto siguiente">›</button>
+              <span class="galeria__contador" aria-live="polite">1 / {{ $grupo->count() }}</span>
+            @endif
+          </div>
+          <p class="galeria__item-label">@foreach (explode(": ", $grupo->first()->descripcion, 2) as $linea)<span>{{ $linea }}</span>@endforeach</p>
+        </article>
       @empty
-        <p class="galeria__vacio">
-          {{ $categoria ? 'Aún no hay fotos en esta categoría.' : 'Pronto subiremos nuevas fotos.' }}
-        </p>
+        <p class="galeria__vacio">Pronto subiremos nuevas fotos.</p>
       @endforelse
     </div>
 
-    @if ($fotos->count() < $total)
+    @if ($grupos->count() < $total)
       <p class="galeria__mas">
         <a class="galeria__boton-mas"
            href="{{ route('galeria', ['categoria' => $categoria, 'mostrar' => $siguiente]) }}#galeria-grid">
@@ -67,4 +77,5 @@
 
 @push('scripts')
   <script src="{{ asset('js/carrusel.js') }}"></script>
+  <script src="{{ asset('js/galeria-tarjetas.js') }}"></script>
 @endpush

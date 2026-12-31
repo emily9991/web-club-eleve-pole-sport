@@ -28,17 +28,18 @@ class GaleriaController extends Controller
         $mostrar = max((int) $request->query('mostrar', self::POR_PAGINA), self::POR_PAGINA);
         $mostrar = min($mostrar, 120);
 
-        $consulta = GaleriaFoto::query()
+        $grupos = GaleriaFoto::query()
             ->when($categoria, fn ($q) => $q->where('album', $categoria))
             ->orderByDesc('destacada')
-            ->orderBy('id');
-
-        $total = (clone $consulta)->count();
-        $fotos = $consulta->take($mostrar)->get();
+            ->orderBy('id')
+            ->get()
+            ->groupBy(fn ($f) => $f->grupo ? $f->album . '|' . $f->grupo : 'foto-' . $f->id)
+            ->map(fn ($g) => $g->sortBy('grupo_orden')->values())
+            ->values();
 
         return view('galeria', [
-            'fotos'      => $fotos,
-            'total'      => $total,
+            'grupos'     => $grupos->take($mostrar),
+            'total'      => $grupos->count(),
             'categoria'  => $categoria,
             'categorias' => $albumes,
             'siguiente'  => $mostrar + self::POR_PAGINA,
