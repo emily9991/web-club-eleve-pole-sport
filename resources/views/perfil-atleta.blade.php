@@ -24,6 +24,7 @@
 
     <header class="ficha__cabecera">
       <p class="ficha__categoria"><span class="ficha__punto" aria-hidden="true"></span>{{ $categoria }}</p>
+      @if ($atleta->roles)<p class="ficha__roles">{{ implode(" · ", $atleta->roles) }}</p>@endif
       <h1 class="ficha__nombre">{{ $atleta->nombre }}</h1>
       <p class="ficha__descripcion">{{ $atleta->descripcion }}</p>
       <p class="ficha__estado">✓ {{ $atleta->estado }}</p>
@@ -39,7 +40,7 @@
         <dd>{{ $atleta->puntaje ? number_format($atleta->puntaje, 2, ',', '.') . ' pts' : 'Por definir' }}</dd>
       </div>
       <div class="ficha__metrica">
-        <dt>Categoría</dt>
+        <dt>División</dt>
         <dd>{{ $categoria }}</dd>
       </div>
       <div class="ficha__metrica">

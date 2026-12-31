@@ -34,6 +34,7 @@
     </div>
     <p class="atletas__vacio" id="atletas-sin-resultados" hidden>No encontramos atletas con esa búsqueda.</p>
   </section>
+  @include('partials.jueces')
 @endsection
 
 @push('scripts')

@@ -306,3 +306,11 @@ section.stats.stats--tarjeta .stats__label{ font-size:.8125rem; font-weight:400;
   display:block; width:fit-content; margin:var(--esp-2) auto 0; text-align:center;
 }
 .ficha__seccion--caja{background:#142626;border:1px solid rgba(72,209,204,.25);border-radius:12px;padding:20px}
+
+.jueces{margin:32px 0;padding:0 16px}
+.jueces__lista{display:flex;flex-wrap:wrap;gap:16px}
+.jueces__tarjeta{display:flex;flex-direction:column;gap:6px;width:min(100%,320px);padding:16px;background:#142626;border:1px solid rgba(72,209,204,.25);border-radius:12px;color:#fff;text-decoration:none}
+.jueces__tarjeta img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:8px}
+.jueces__nombre{font-weight:700;font-size:1.2rem}
+.jueces__rol{color:var(--color-secundario)}
+@media (min-width:992px){.jueces{padding:0 44px}}
