@@ -473,3 +473,28 @@ main section + section{margin-top:28px}
   }
   .lightbox .lightbox__imagen{max-height:80vh}
 }
+/* Tarjetas interactivas de disciplinas */
+button.menu-tarjeta--boton{width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}
+button.menu-tarjeta--boton:hover{border-color:var(--teal-texto)}
+button.menu-tarjeta--boton:focus-visible{outline:3px solid var(--teal-texto);outline-offset:3px}
+.menu-tarjeta__accion{display:inline-block;margin-top:8px;color:var(--color-secundario);font-size:.875rem;font-weight:600}
+/* Carrusel multimedia dentro del modal de disciplinas */
+.disciplina-media{margin-top:14px;padding:10px;border:1px solid rgba(72,209,204,.3);border-radius:14px;background:#122424}
+.disciplina-media__slide img,.disciplina-media__slide video{display:block;width:100%;max-height:42vh;object-fit:cover;border-radius:10px;background:#000}
+.disciplina-media__controles{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.disciplina-media__flecha{width:34px;height:34px;border:1px solid rgba(72,209,204,.45);border-radius:50%;background:#0f2121;color:#fff;font-size:1.2rem;line-height:1;cursor:pointer}
+.disciplina-media__puntos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.disciplina-media__punto{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer}
+.disciplina-media__punto.is-activo{background:var(--color-acento);transform:scale(1.2)}
+.disciplina-media__vacio{padding:12px;text-align:center;color:var(--texto-suave)}
+
+/* Encuadre y centrado de imágenes/videos en Disciplinas */
+.disciplina-media__viewport{display:flex;justify-content:center;align-items:center}
+.disciplina-media__slide{width:100%}
+.disciplina-media__slide img,
+.disciplina-media__slide video{
+  margin-inline:auto;
+  max-height:46vh;
+  object-fit:contain;
+  object-position:center top;
+}
