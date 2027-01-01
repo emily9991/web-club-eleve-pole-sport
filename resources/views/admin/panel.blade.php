@@ -285,6 +285,7 @@
 
     <section class="admin-sec">
       <h2>1. Tarjetas por sección (inicio, atletas, eventos, galeria)</h2>
+      @include('admin.partials.vista-tarjeta')
       <form class="admin-grid-form" method="POST" action="{{ route('admin.tarjetas.store') }}">
         @csrf
         <select class="admin-select" name="seccion" required>
@@ -295,6 +296,7 @@
         </select>
         <input class="admin-input" name="titulo" placeholder="Título" required>
         <input class="admin-input" name="subtitulo" placeholder="Subtítulo">
+        <input class="admin-input" name="imagen_url" placeholder="URL de la imagen" maxlength="255">
         <input class="admin-input" name="cta_texto" placeholder="Texto botón">
         <input class="admin-input" name="cta_url" placeholder="URL destino">
         <input class="admin-input" name="orden" type="number" value="0" min="0">
@@ -302,7 +304,7 @@
       </form>
 
       @foreach ($tarjetas as $t)
-        <form class="admin-fila" method="POST" action="{{ route('admin.tarjetas.update', $t->id) }}">
+        <form class="admin-fila" method="POST" action="{{ route('admin.tarjetas.update', $t->id) }}" data-imagen="{{ $t->imagen_url }}">
           @csrf @method('PATCH')
           <span class="admin-badge">{{ $t->seccion }}</span>
           <input class="admin-input" name="titulo" value="{{ $t->titulo }}" required>
