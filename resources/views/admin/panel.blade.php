@@ -9,13 +9,13 @@
   @endif
   <style>
     :root {
-      --fondo: #061413;
+      --fondo: #061413; color-scheme: dark;
       --tarjeta: #0b201e;
       --borde: #1f4440;
       --texto: #eef6f5;
-      --muted: #9fb8b5;
-      --ambar: #f59e0b;
-      --ambar-hover: #fbbf24;
+      --muted: #C3D6D3;
+      --ambar: #98E8C1;
+      --ambar-hover: #BDF3D8;
       --teal: #4fd1c5;
     }
     * { box-sizing: border-box; }
@@ -78,7 +78,7 @@
     .admin-input:focus, .admin-select:focus {
       outline: none;
       border-color: var(--ambar);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+      box-shadow: 0 0 0 3px rgba(152, 232, 193, 0.2);
     }
     .admin-mod-fila {
       display: flex;
@@ -126,9 +126,9 @@
     }
     .btn-club--enlace:hover { border-color: var(--ambar); color: var(--texto); }
     .btn-club--accion {
-      background: rgba(245, 158, 11, 0.14);
-      color: #fde68a;
-      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(152, 232, 193, 0.14);
+      color: #C9F7DF;
+      border-color: rgba(152, 232, 193, 0.45);
     }
     .btn-club--accion:hover { background: var(--ambar); color: #061413; }
     .admin-alerta {
@@ -139,7 +139,7 @@
       margin-bottom: 1rem;
     }
     .admin-llave-box {
-      background: rgba(58, 38, 8, 0.85);
+      background: rgba(16, 61, 45, 0.85);
       border: 1px solid var(--ambar);
       padding: 0.9rem 1.1rem;
       border-radius: 14px;
@@ -199,12 +199,12 @@
     .admin-preview__tab--borrador {
       border-style: dashed;
       border-color: var(--ambar);
-      background: rgba(245, 158, 11, 0.12);
+      background: rgba(152, 232, 193, 0.12);
     }
     .admin-preview__tab--off { opacity: 0.45; text-decoration: line-through; }
     .admin-preview__card {
       border-radius: 14px;
-      border: 1px dashed rgba(245, 158, 11, 0.55);
+      border: 1px dashed rgba(152, 232, 193, 0.55);
       background: rgba(11, 32, 30, 0.85);
       padding: 0.9rem;
     }
@@ -369,7 +369,7 @@
                   </select>
                   <input class="admin-input" id="nuevo-mod-media-url" placeholder="URL de imagen o video (opcional)">
                   <select class="admin-select" id="nuevo-mod-btn-estilo">
-                    <option value="btn-club--primario">Botón: Primario (ámbar)</option>
+                    <option value="btn-club--primario">Botón: Primario (menta)</option>
                     <option value="btn-club--enlace">Botón: Enlace (turquesa)</option>
                     <option value="btn-club--accion">Botón: Acción (suave)</option>
                   </select>
