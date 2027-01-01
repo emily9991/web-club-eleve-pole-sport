@@ -30,8 +30,9 @@
 </form>
 @include('admin.partials.vista-evento')
 @if ($lista->isNotEmpty())
-  <h3 style="margin-top:1.5rem;">{{ auth()->user()->admin_role === 'super_admin' ? 'Todos los eventos' : 'Mis eventos' }}</h3>
-@endif
+<details style="margin-top:1.5rem;border:1px solid var(--borde);border-radius:12px;padding:.9rem 1.1rem;">
+  <summary style="cursor:pointer;font-weight:700;">{{ auth()->user()->admin_role === 'super_admin' ? 'Todos los eventos' : 'Mis eventos' }} ({{ $lista->count() }})</summary>
+  <div style="max-height:420px;overflow-y:auto;">
 @foreach ($lista as $item)
   <div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.75rem;">
     <span>{{ $item->fecha_texto }} · <strong>{{ $item->nombre }}</strong> · {{ $item->publicado ? 'Visible en el sitio' : 'No visible' }}</span>
@@ -43,6 +44,9 @@
       <button class="btn-club btn-club--enlace">Eliminar</button></form>
   </div>
 @endforeach
+  </div>
+</details>
+@endif
 <script>
 document.addEventListener('submit', (ev) => {
   const f = ev.target;
