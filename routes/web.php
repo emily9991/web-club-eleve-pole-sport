@@ -263,12 +263,23 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
             'clave' => ['required', 'alpha_dash', 'max:40', 'unique:panel_usuario_modulos,clave'],
             'etiqueta' => ['required', 'string', 'max:80'],
             'orden' => ['nullable', 'integer', 'min:0', 'max:999'],
+            'texto' => ['nullable', 'string', 'max:3000'],
+            'media_url' => ['nullable', 'url:http,https', 'max:255'],
+            'media_tipo' => ['nullable', 'in:imagen,video'],
+            'enlace' => ['nullable', 'url:http,https', 'max:255'],
+            'enlace_texto' => ['nullable', 'string', 'max:60'],
+            'archivo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,mp4,webm,pdf,docx', 'max:51200'],
         ]);
         Illuminate\Support\Facades\DB::table('panel_usuario_modulos')->insert([
             'clave' => strtolower(trim($data['clave'])),
             'etiqueta' => trim($data['etiqueta']),
             'orden' => $data['orden'] ?? 10,
             'habilitado' => true,
+            'texto' => $data['texto'] ?? null,
+            'media_url' => $request->hasFile('archivo') ? '/storage/'.$request->file('archivo')->store('modulos', 'public') : ($data['media_url'] ?? null),
+            'media_tipo' => $data['media_tipo'] ?? null,
+            'enlace' => $data['enlace'] ?? null,
+            'enlace_texto' => $data['enlace_texto'] ?? null,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
@@ -371,3 +382,4 @@ Route::post('/admin/login', function (Illuminate\Http\Request $request) {
     return redirect()->route('admin.panel');
 })->middleware('throttle:login')->name('admin.login.store');
 require __DIR__.'/eventos-admin.php';
+require __DIR__.'/modulos-admin.php';

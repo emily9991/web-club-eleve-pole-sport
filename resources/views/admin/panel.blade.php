@@ -299,6 +299,12 @@
           </div>
 
           <div id="vista-ver-modulos">
+            <style>
+              #form-crear-modulo input[type="file"] { width:100%; min-width:0; font-size:.75rem; padding:.5rem; }
+              #form-crear-modulo input[type="file"]::file-selector-button { font-size:.75rem; padding:.3rem .7rem; margin-right:.4rem; }
+              #form-crear-modulo label:has(input[type="file"]) { grid-column:1 / -1; }
+            </style>
+            <form method="POST" action="{{ route('admin.modulos.eliminar') }}" id="form-borrar-modulo">@csrf @method('DELETE')</form>
             <form method="POST" action="{{ route('admin.modulos.update') }}" id="form-modulos-existentes">
               @csrf @method('PATCH')
               @foreach ($modulos as $m)
@@ -308,6 +314,9 @@
                     <span>{{ $m->etiqueta }} ({{ $m->clave }})</span>
                   </label>
                   <input class="admin-input admin-input--num" type="number" name="ordenes[{{ $m->clave }}]" value="{{ $m->orden }}">
+                  @unless (in_array($m->clave, ['camino', 'instructor', 'vault', 'agenda', 'configuracion']))
+                    <button class="btn-club btn-club--enlace" type="submit" form="form-borrar-modulo" name="clave" value="{{ $m->clave }}" onclick="return confirm('¿Eliminar este módulo? No se puede deshacer.')">Eliminar</button>
+                  @endunless
                 </div>
               @endforeach
               <div style="margin-top:0.85rem;">
@@ -317,7 +326,7 @@
           </div>
 
           <div id="vista-crear-modulo" style="display:none;">
-            <form method="POST" action="{{ route('admin.modulos.store') }}" id="form-crear-modulo">
+            <form method="POST" action="{{ route('admin.modulos.store') }}" id="form-crear-modulo" enctype="multipart/form-data">
               @csrf
               <div class="admin-builder-box">
                 <p class="admin-builder-box__titulo">Identidad y texto del módulo</p>
@@ -326,17 +335,33 @@
                   <input class="admin-input" id="nuevo-mod-clave" name="clave" placeholder="Clave (ej. nutricion)" pattern="[a-zA-Z0-9_-]+" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_-]+/g,'-')" required>
                   <label>Orden (menor sale primero) <input class="admin-input" id="nuevo-mod-orden" name="orden" type="number" value="6" min="0"></label>
                 </div>
-                <textarea class="admin-input" id="nuevo-mod-texto" rows="3" placeholder="Texto que explique de qué trata este módulo en /mi-cuenta..."></textarea>
+                <textarea class="admin-input" id="nuevo-mod-texto" name="texto" rows="3" placeholder="Texto que explique de qué trata este módulo en /mi-cuenta..."></textarea>
               </div>
 
               <div class="admin-builder-box">
                 <p class="admin-builder-box__titulo">Tarjeta multimedia (imagen o video) y formulario predefinido</p>
                 <div class="admin-grid-form" style="margin-bottom:0;">
-                  <select class="admin-select" id="nuevo-mod-media-tipo">
+                  <select class="admin-select" id="nuevo-mod-media-tipo" name="media_tipo">
                     <option value="imagen">Tarjeta con imagen</option>
                     <option value="video">Tarjeta con video</option>
                   </select>
-                  <input class="admin-input" id="nuevo-mod-media-url" placeholder="URL de imagen o video (opcional)">
+                  <label>Foto, video o documento (máx. 50 MB) <input class="admin-input" type="file" name="archivo" accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,.pdf,.docx" onchange="modArchivo(this)"></label>
+                  <input type="hidden" id="nuevo-mod-media-url">
+                  <script>
+                    function modArchivo(i) {
+                      const f = i.files[0], medio = f && /^(image|video)/.test(f.type);
+                      const url = document.getElementById('nuevo-mod-media-url');
+                      const tipo = document.getElementById('nuevo-mod-media-tipo');
+                      document.getElementById('mod-archivo-vista').textContent = f && !medio ? 'Documento: ' + f.name : '';
+                      tipo.value = f && f.type.startsWith('video') ? 'video' : 'imagen';
+                      url.value = medio ? URL.createObjectURL(f) : '';
+                      url.dispatchEvent(new Event('input'));
+                    }
+                  </script>
+                  
+                  <input class="admin-input" type="url" name="enlace" placeholder="Enlace (https://…)">
+                  <input class="admin-input" name="enlace_texto" placeholder="Texto del enlace" maxlength="60">
+                  <div id="mod-archivo-vista"></div>
                   <select class="admin-select" id="nuevo-mod-btn-estilo">
                     <option value="btn-club--primario">Botón: Primario (menta)</option>
                     <option value="btn-club--enlace">Botón: Enlace (turquesa)</option>

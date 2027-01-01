@@ -20,6 +20,11 @@
   $trayectoriaActual = old('trayectoria', $user->trayectoria ?? '');
 @endphp
 
+@php
+  $modulos = \Illuminate\Support\Facades\DB::table('panel_usuario_modulos')->orderBy('orden')->orderBy('id')->get();
+  $propios = $modulos->where('habilitado', true)->whereNotIn('clave', ['camino', 'instructor', 'vault', 'agenda', 'configuracion']);
+@endphp
+
 <section class="panel-eleve" aria-label="Zona de usuario y atleta">
   <header class="panel-eleve__header-sticky">
     <div>
@@ -81,11 +86,32 @@
             <span>Configuración</span>
             <span aria-hidden="true">›</span>
           </button>
+                  @foreach ($propios as $m)
+            <button type="button" class="panel-eleve__tab" role="tab" aria-selected="false" data-tab="{{ $m->clave }}"><span>{{ $m->etiqueta }}</span><span aria-hidden="true">›</span></button>
+          @endforeach
         </nav>
 </div>
     </aside>
 
     <div class="panel-eleve__main">
+      @foreach ($propios as $m)
+        @php $ext = strtolower(pathinfo(parse_url($m->media_url ?? '', PHP_URL_PATH) ?? '', PATHINFO_EXTENSION)); @endphp
+        <div class="panel-eleve__card panel-eleve__tabpanel" data-panel="{{ $m->clave }}" hidden>
+          <h2 class="panel-eleve__subtitulo">{{ $m->etiqueta }}</h2>
+          @if ($m->texto)<p class="panel-eleve__meta" style="white-space:pre-line;">{{ $m->texto }}</p>@endif
+          @if ($m->media_url)
+            @if (in_array($ext, ['pdf', 'docx']))
+              <p><a class="btn-club btn-club--enlace" href="{{ $m->media_url }}" target="_blank" rel="noopener">Ver documento</a></p>
+            @elseif (in_array($ext, ['mp4', 'webm']) || $m->media_tipo === 'video')
+              <video src="{{ $m->media_url }}" controls preload="metadata" style="max-width:100%;border-radius:12px;"></video>
+            @else
+              <img src="{{ $m->media_url }}" alt="" loading="lazy" style="max-width:100%;border-radius:12px;">
+            @endif
+          @endif
+          @if ($m->enlace)<p><a class="btn-club btn-club--primario" href="{{ $m->enlace }}" target="_blank" rel="noopener noreferrer">{{ $m->enlace_texto ?: 'Abrir enlace' }}</a></p>@endif
+          @if (! $m->texto && ! $m->media_url && ! $m->enlace)<p class="panel-eleve__meta">Contenido próximamente.</p>@endif
+        </div>
+      @endforeach
       <div class="panel-eleve__card panel-eleve__tabpanel" data-panel="camino">
         <p class="panel-eleve__eyebrow">Mi camino, a mi ritmo</p>
         <h2 class="panel-eleve__subtitulo">Mi nivel como atleta</h2>
@@ -279,6 +305,23 @@
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  const lista = @json($modulos->map(fn ($m) => ['clave' => $m->clave, 'ver' => (bool) $m->habilitado])->values());
+  const nav = document.querySelector('.panel-eleve__nav');
+  lista.forEach((m) => {
+    const tab = nav.querySelector(`[data-tab="${m.clave}"]`);
+    if (!tab) return;
+    if (m.ver) { nav.appendChild(tab); return; }
+    tab.remove();
+    document.querySelector(`[data-panel="${m.clave}"]`)?.remove();
+  });
+  const primera = nav.querySelector('[data-tab]');
+  nav.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', b === primera ? 'true' : 'false'));
+  document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== primera?.dataset.tab; });
+})();
+</script>
 
 <script>
 (function () {
