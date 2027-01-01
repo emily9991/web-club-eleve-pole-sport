@@ -284,40 +284,7 @@
     @endif
 
     <section class="admin-sec">
-      <h2>1. Tarjetas por sección (inicio, atletas, eventos, galeria)</h2>
-      @include('admin.partials.vista-tarjeta')
-      <form class="admin-grid-form" method="POST" action="{{ route('admin.tarjetas.store') }}">
-        @csrf
-        <select class="admin-select" name="seccion" required>
-          <option value="inicio">inicio</option>
-          <option value="atletas">atletas</option>
-          <option value="eventos">eventos</option>
-          <option value="galeria">galeria</option>
-        </select>
-        <input class="admin-input" name="titulo" placeholder="Título" required>
-        <input class="admin-input" name="subtitulo" placeholder="Subtítulo">
-        <input class="admin-input" name="imagen_url" placeholder="URL de la imagen" maxlength="255">
-        <input class="admin-input" name="cta_texto" placeholder="Texto botón">
-        <input class="admin-input" name="cta_url" placeholder="URL destino">
-        <input class="admin-input" name="orden" type="number" value="0" min="0">
-        <button class="btn-club btn-club--primario" type="submit">Agregar tarjeta</button>
-      </form>
-
-      @foreach ($tarjetas as $t)
-        <form class="admin-fila" method="POST" action="{{ route('admin.tarjetas.update', $t->id) }}" data-imagen="{{ $t->imagen_url }}">
-          @csrf @method('PATCH')
-          <span class="admin-badge">{{ $t->seccion }}</span>
-          <input class="admin-input" name="titulo" value="{{ $t->titulo }}" required>
-          <input class="admin-input" name="subtitulo" value="{{ $t->subtitulo }}">
-          <input class="admin-input" name="cta_texto" value="{{ $t->cta_texto }}">
-          <input class="admin-input" name="cta_url" value="{{ $t->cta_url }}">
-          <input class="admin-input admin-input--num" name="orden" type="number" value="{{ $t->orden }}">
-          <label class="admin-check" style="min-width:auto;">
-            <input type="checkbox" name="activa" value="1" @checked($t->activa)> Activa
-          </label>
-          <button class="btn-club btn-club--enlace" type="submit">Guardar</button>
-        </form>
-      @endforeach
+      @include('admin.partials.eventos')
     </section>
 
     @can('admin.panel-usuario.configurar')
@@ -357,7 +324,7 @@
                 <div class="admin-grid-form" style="margin-bottom:0;">
                   <input class="admin-input" id="nuevo-mod-etiqueta" name="etiqueta" placeholder="Nombre del módulo (ej. Nutrición)" required>
                   <input class="admin-input" id="nuevo-mod-clave" name="clave" placeholder="Clave (ej. nutricion)" pattern="[a-zA-Z0-9_-]+" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_-]+/g,'-')" required>
-                  <input class="admin-input" id="nuevo-mod-orden" name="orden" type="number" value="6" min="0">
+                  <label>Orden (menor sale primero) <input class="admin-input" id="nuevo-mod-orden" name="orden" type="number" value="6" min="0"></label>
                 </div>
                 <textarea class="admin-input" id="nuevo-mod-texto" rows="3" placeholder="Texto que explique de qué trata este módulo en /mi-cuenta..."></textarea>
               </div>

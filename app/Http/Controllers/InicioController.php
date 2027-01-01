@@ -16,14 +16,15 @@ class InicioController extends Controller
         $cifras = collect([
             ['numero' => Atleta::count(), 'etiqueta' => 'Atletas'],
             ['numero' => $podios,         'etiqueta' => 'Podios'],
-            ['numero' => Evento::count(), 'etiqueta' => 'Eventos'],
+            ['numero' => Evento::where('publicado', true)->count(), 'etiqueta' => 'Eventos'],
         ])->filter(fn ($c) => $c['numero'] > 0)->values();
 
         return view('inicio', [
             'cifras'  => $cifras,
             'atletas' => Atleta::where('destacado', true)->orderByDesc('puntaje')->orderBy('nombre')->limit(3)->get(),
-            'eventos' => Evento::proximos()->limit(3)->get(),
-            'galeria' => GaleriaFoto::orderBy('id')->get()->groupBy(fn ($f) => $f->grupo ? $f->album . '-' . $f->grupo : 'foto-' . $f->id)->sortByDesc(fn ($g) => $g->count())->take(4)->map(fn ($g) => $g->sortBy('grupo_orden')->values())->values(),
+            'eventos' => Evento::where('publicado', true)->where('creado_panel', true)->latest('id')->limit(3)->get()
+                ->concat(Evento::proximos()->limit(3)->get())->unique('id')->take(3)->values(),
+            'galeria' => GaleriaFoto::visibles()->orderBy('id')->get()->groupBy(fn ($f) => $f->grupo ? $f->album . '-' . $f->grupo : 'foto-' . $f->id)->sortByDesc(fn ($g) => $g->count())->take(4)->map(fn ($g) => $g->sortBy('grupo_orden')->values())->values(),
         ]);
     }
 }

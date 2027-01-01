@@ -24,6 +24,11 @@ class GaleriaFoto extends Model
         return ['destacada' => 'boolean'];
     }
 
+    public function scopeVisibles($q)
+    {
+        return $q->where(fn ($w) => $w->whereNull('evento_id')->orWhereHas('evento', fn ($e) => $e->where('publicado', true)));
+    }
+
     public function evento(): BelongsTo
     {
         return $this->belongsTo(Evento::class);

@@ -16,6 +16,12 @@
       @endforelse
     </div>
   </section>
+  @php $pasados = \App\Models\Evento::where('publicado', true)->where('creado_panel', true)->whereRaw('COALESCE(fecha_fin, fecha_inicio) < ?', [today()->toDateString()])->orderByDesc('fecha_inicio')->orderByDesc('id')->get(); @endphp
+  @if ($pasados->isNotEmpty())
+    <section class="eventos"><h2>Eventos pasados</h2><div class="eventos__lista">
+      @foreach ($pasados as $evento) <x-evento-card :evento="$evento" /> @endforeach
+    </div></section>
+  @endif
   @include('partials.historias')
   @include('partials.participaciones')
 @endsection

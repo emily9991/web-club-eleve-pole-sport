@@ -233,7 +233,7 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
             'updated_at' => now(),
         ]);
         return redirect()->route('admin.panel', ['tab' => 'tarjetas'])->with('estado_admin', 'Tarjeta creada.');
-    })->name('admin.tarjetas.store');
+    })->middleware(\App\Http\Middleware\SubirArchivoTarjeta::class)->name('admin.tarjetas.store');
 
     Route::patch('/tarjetas/{id}', function (Illuminate\Http\Request $request, int $id) {
         abort_unless(Illuminate\Support\Facades\Gate::forUser($request->user())->allows('admin.tarjetas.gestionar'), 403);
@@ -255,7 +255,7 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
             'updated_at' => now(),
         ]);
         return redirect()->route('admin.panel', ['tab' => 'tarjetas'])->with('estado_admin', 'Tarjeta actualizada.');
-    })->name('admin.tarjetas.update');
+    })->middleware(\App\Http\Middleware\SubirArchivoTarjeta::class)->name('admin.tarjetas.update');
 
         Route::post('/panel-usuario/modulos', function (Illuminate\Http\Request $request) {
         abort_unless($request->user()?->admin_role === 'super_admin', 403);
@@ -370,3 +370,4 @@ Route::post('/admin/login', function (Illuminate\Http\Request $request) {
 
     return redirect()->route('admin.panel');
 })->middleware('throttle:login')->name('admin.login.store');
+require __DIR__.'/eventos-admin.php';

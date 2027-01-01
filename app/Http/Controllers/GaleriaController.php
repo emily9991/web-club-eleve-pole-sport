@@ -18,7 +18,11 @@ class GaleriaController extends Controller
 
     public function __invoke(Request $request)
     {
-        $albumes = array_intersect_key(self::ALBUMES, GaleriaFoto::pluck('album', 'album')->all());
+        $todos = \App\Models\Evento::where('publicado', true)->orderByDesc('fecha_inicio')->get()
+            ->mapWithKeys(fn ($e) => ["evento-{$e->id}" => $e->fecha_inicio->year.' · '.$e->nombre])->all() + self::ALBUMES;
+        uasort($todos, fn ($a, $b) => substr($b, 0, 4) <=> substr($a, 0, 4));
+
+        $albumes = array_intersect_key($todos, GaleriaFoto::visibles()->pluck('album', 'album')->all());
 
         $categoria = $request->query('categoria');
         if (! is_string($categoria) || ! array_key_exists($categoria, $albumes)) {
@@ -28,16 +32,16 @@ class GaleriaController extends Controller
         $mostrar = max((int) $request->query('mostrar', self::POR_PAGINA), self::POR_PAGINA);
         $mostrar = min($mostrar, 120);
 
-        $grupos = GaleriaFoto::query()
+        $grupos = GaleriaFoto::visibles()
             ->when($categoria, fn ($q) => $q->where('album', $categoria))
             ->orderByDesc('destacada')
             ->orderBy('id')
             ->get()
             ->groupBy(fn ($f) => $f->grupo ? $f->album . '|' . $f->grupo : 'foto-' . $f->id)
             ->map(fn ($g) => $g->sortBy('grupo_orden')->values())
-            ->sortBy(fn ($g) => array_flip(
-                array_keys(self::ALBUMES)
-            )[$g->first()->album] ?? 99)
+            ->sortBy(function ($g) use ($todos) { return array_flip(
+                array_keys($todos)
+            )[$g->first()->album] ?? 99; })
             ->values();
 
         return view('galeria', [

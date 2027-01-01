@@ -14,7 +14,7 @@
 
 @if ($errors->any())
     <div class="legal-bloque" role="alert">
-      <ul>
+      <ul role="alert" style="list-style:none;margin:0 0 1rem;padding:0.9rem 1.1rem;border-radius:8px;background:#4a1720;color:#fff;">
         @foreach ($errors->all() as $error)
           <li>{{ $error }}</li>
         @endforeach

@@ -14,7 +14,7 @@ class Evento extends Model
     protected $fillable = [
         'nombre', 'slug', 'descripcion', 'convocatoria', 'categorias',
         'requisitos', 'reglamento', 'tipo', 'fecha_inicio', 'fecha_fin',
-        'lugar', 'inscripciones_abiertas', 'enlace_inscripcion',
+        'lugar', 'inscripciones_abiertas', 'enlace_inscripcion', 'afiche', 'publicado', 'creado_panel', 'enlace_externo', 'enlace_texto',
     ];
 
     protected function casts(): array
@@ -27,6 +27,11 @@ class Evento extends Model
         ];
     }
 
+    public function puedeGestionar($u): bool
+    {
+        return $u && $u->admin_role && ($u->admin_role === 'super_admin' || (int) $this->creado_por === (int) $u->id);
+    }
+
     public function fotos(): HasMany
     {
         return $this->hasMany(GaleriaFoto::class)->orderByDesc('destacada')->orderBy('id');
@@ -34,7 +39,7 @@ class Evento extends Model
 
     public function scopeProximos(Builder $query): Builder
     {
-        return $query->whereDate('fecha_inicio', '>=', today())->orderBy('fecha_inicio');
+        return $query->where('publicado', true)->whereRaw('COALESCE(fecha_fin, fecha_inicio) >= ?', [today()->toDateString()])->orderBy('fecha_inicio')->orderByDesc('id');
     }
 
     /** "15 - 17 mayo, 2027", "28 jun - 2 jul, 2027" o "12 agosto, 2027" */

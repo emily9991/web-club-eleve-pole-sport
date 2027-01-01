@@ -7,7 +7,11 @@
   <article class="evento">
     <a class="evento__volver" href="{{ route('eventos') }}">← Volver a eventos</a>
 
-    <header class="evento__cabecera">
+    @unless ($evento->publicado) <p role="status">Borrador: solo lo ve el equipo administrativo.</p> @endunless
+    @if ($evento->afiche)
+    <img src="{{ \App\Support\Media::url($evento->afiche) }}" alt="Afiche de {{ $evento->nombre }}" style="max-width:100%;border-radius:12px;" loading="lazy">
+  @endif
+  <header class="evento__cabecera">
       <p class="evento__tipo">{{ $evento->tipo }}</p>
       <h1 class="evento__titulo">{{ $evento->nombre }}</h1>
       <p class="evento__descripcion">{{ $evento->descripcion }}</p>
@@ -67,7 +71,10 @@
       </section>
     @endif
 
-    <section class="evento__seccion evento__inscripcion" aria-labelledby="inscripcion-titulo">
+    @if ($evento->enlace_externo)
+    <a class="card-evento__enlace" href="{{ $evento->enlace_externo }}" target="_blank" rel="noopener noreferrer">{{ $evento->enlace_texto ?: 'Más información' }}</a>
+  @endif
+  <section class="evento__seccion evento__inscripcion" aria-labelledby="inscripcion-titulo">
       <h2 id="inscripcion-titulo" class="evento__subtitulo">Inscripción</h2>
       @if ($evento->inscripciones_abiertas && $evento->enlace_inscripcion)
         <a class="evento__boton" href="{{ $evento->enlace_inscripcion }}" target="_blank" rel="noopener"

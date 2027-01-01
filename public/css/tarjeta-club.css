@@ -1,0 +1,8 @@
+.tarjetas-club { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+.tarjeta-club { display: flex; flex-direction: column; overflow: hidden; background: #0B1B1A; color: #EAF2F0; border: 1px solid #1f4440; border-radius: 12px; }
+.tarjeta-club__imagen { width: 100%; height: 180px; object-fit: cover; }
+.tarjeta-club__cuerpo { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1rem; }
+.tarjeta-club__titulo { margin: 0; font-size: 1.1rem; color: #48D1CC; overflow-wrap: anywhere; }
+.tarjeta-club__texto { margin: 0; color: #EAF2F0; overflow-wrap: anywhere; }
+.tarjeta-club__boton { padding: .5rem 1.1rem; border-radius: 999px; background: #FF8C00; color: #061413; font-weight: 700; text-decoration: none; }
+.tarjeta-club [hidden] { display: none; }
