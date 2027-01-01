@@ -20,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        \App\Support\LimiteLogin::registrar();
         Gate::define('admin.panel', function ($user): bool {
             return in_array($user->admin_role, ['super_admin', 'co_admin', 'operador'], true);
         });

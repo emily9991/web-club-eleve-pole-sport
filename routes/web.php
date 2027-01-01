@@ -77,7 +77,7 @@ Route::post('/login', function (Illuminate\Http\Request $request) {
     $request->session()->regenerate();
 
     return redirect()->intended(route('panel.usuario'));
-})->name('login.store');
+})->middleware('throttle:login')->name('login.store');
 
 Route::get('/registro', [RegistroUsuarioController::class, 'create'])->name('register');
 Route::post('/registro', [RegistroUsuarioController::class, 'store'])->name('register.store');
@@ -132,10 +132,11 @@ Route::middleware('auth')->group(function () {
     })->name('panel.vault.store');
 
     Route::post('/logout', function (Request $request) {
+        $destino = $request->user()->admin_role ? 'admin.login' : 'login';
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect()->route('login');
+        return redirect()->route($destino);
     })->name('logout');
 });
 
@@ -368,4 +369,4 @@ Route::post('/admin/login', function (Illuminate\Http\Request $request) {
     }
 
     return redirect()->route('admin.panel');
-})->name('admin.login.store');
+})->middleware('throttle:login')->name('admin.login.store');

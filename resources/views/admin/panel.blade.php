@@ -271,7 +271,7 @@
         <p class="admin-rol">Rol: <span class="admin-badge">{{ auth()->user()->admin_role }}</span></p>
         <h1 class="admin-titulo">Panel Administrativo — Club Elevé</h1>
       </div>
-      <a class="btn-club btn-club--enlace" href="{{ route('panel.usuario') }}">Ir a Mi cuenta</a>
+      <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn-club btn-club--enlace" type="submit">Cerrar sesión</button></form>
     </header>
 
     @if (session('estado_admin'))
