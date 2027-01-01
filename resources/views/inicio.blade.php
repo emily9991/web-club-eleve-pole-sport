@@ -35,6 +35,9 @@
     <div class="eventos-preview__lista">
       @forelse ($eventos as $evento)
         <div class="card-evento">
+          @if ($evento->afiche)
+            <img src="{{ \App\Support\Media::url($evento->afiche) }}" alt="" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-radius:12px;">
+          @endif
           <span class="card-evento__fecha">{{ $evento->fecha_texto }}</span>
           <h3 class="card-evento__nombre">{{ $evento->nombre }}</h3>
           @if ($evento->inscripciones_abiertas)
@@ -43,6 +46,9 @@
             <span class="card-evento__badge card-evento__badge--cerrado">Inscripciones por confirmar</span>
           @else
             <span class="card-evento__badge card-evento__badge--info">Participación libre</span>
+          @endif
+          @if ($evento->slug)
+            <a class="card-evento__enlace" href="{{ route('evento', $evento) }}" aria-label="Ver convocatoria de {{ $evento->nombre }}">Ver convocatoria</a>
           @endif
         </div>
       @empty

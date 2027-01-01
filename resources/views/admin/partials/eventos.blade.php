@@ -3,11 +3,10 @@
   $e = $lista->firstWhere('id', (int) request('editar'));
 @endphp
 <h2>1. Eventos</h2>
-@foreach ($errors->all() as $error) <p role="alert">✗ {{ $error }}</p> @endforeach
 <form method="POST" enctype="multipart/form-data" action="{{ route('admin.eventos.guardar', $e?->id) }}" style="display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
   @csrf
   @foreach (['nombre' => 'Nombre *', 'descripcion' => 'Descripción corta *', 'lugar' => 'Lugar *', 'enlace_inscripcion' => 'Enlace de inscripción', 'enlace_externo' => 'Enlace externo (https://…)', 'enlace_texto' => 'Texto del enlace externo'] as $c => $n)
-    <label>{{ $n }} <input class="admin-input" name="{{ $c }}" value="{{ old($c, $e?->$c) }}"></label>
+    <label>{{ $n }} <input class="admin-input" type="{{ in_array($c, ['enlace_inscripcion', 'enlace_externo']) ? 'url' : 'text' }}" name="{{ $c }}" value="{{ old($c, $e?->$c) }}"></label>
   @endforeach
   <label>Tipo * <select class="admin-input" name="tipo">
     @foreach (['Competencia', 'Invitación', 'Nacional', 'Mundial'] as $t) <option @selected(old('tipo', $e?->tipo) === $t)>{{ $t }}</option> @endforeach
@@ -20,6 +19,12 @@
   <label>Afiche <input class="admin-input" type="file" name="afiche" accept="image/jpeg,image/png,image/webp"></label>
   <label>Fotos para la galería (máx. 10) <input class="admin-input" type="file" name="fotos[]" multiple accept="image/jpeg,image/png,image/webp"></label>
   <label><input type="checkbox" name="inscripciones_abiertas" value="1" @checked(old('inscripciones_abiertas', $e?->inscripciones_abiertas))> Inscripciones abiertas</label>
+  @if ($errors->any())
+    <div role="alert" style="grid-column:1/-1;background:#4a1720;color:#fff;border-radius:8px;padding:.9rem 1.1rem;">
+      No se guardó. Vuelve a elegir los archivos y revisa:
+      @foreach ($errors->all() as $error) <div>✗ {{ $error }}</div> @endforeach
+    </div>
+  @endif
   <button class="btn-club btn-club--accion" type="submit" name="accion" value="guardar">Guardar cambios</button>
   <button class="btn-club btn-club--primario" type="submit" name="accion" value="publicar">Guardar y publicar</button>
 </form>
@@ -38,3 +43,12 @@
       <button class="btn-club btn-club--enlace">Eliminar</button></form>
   </div>
 @endforeach
+<script>
+document.addEventListener('submit', (ev) => {
+  const f = ev.target;
+  if (f.action.includes('admin/eventos/guardar') && !f.elements.fecha_inicio.value) {
+    ev.preventDefault();
+    alert('Falta elegir la fecha de inicio.');
+  }
+});
+</script>

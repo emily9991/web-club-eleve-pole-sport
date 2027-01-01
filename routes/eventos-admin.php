@@ -17,6 +17,10 @@ Route::middleware(['auth', 'can:admin.tarjetas.gestionar'])->prefix('admin/event
             'enlace_externo' => 'nullable|url:http,https|max:255', 'enlace_texto' => 'nullable|max:60',
             'afiche' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
             'fotos' => 'nullable|array|max:10', 'fotos.*' => 'image|mimes:jpg,jpeg,png,webp|max:10240',
+        ], [
+            'required' => 'Falta el campo :attribute.',
+            'url' => 'El :attribute debe empezar por https:// o quedar vacío.',
+            'after_or_equal' => 'La fecha final no puede ser anterior a la de inicio.',
         ]);
         unset($d['afiche'], $d['fotos']);
         $e = $id ? Evento::findOrFail($id) : new Evento(['publicado' => false, 'creado_panel' => true]);
