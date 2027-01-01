@@ -169,7 +169,7 @@ Route::post('/acceso/registro-llave', function (Illuminate\Http\Request $request
         return back()->withInput()->withErrors(['email' => 'Esta llave está restringida a otro correo.']);
     }
 
-    $user = App\Models\User::create([
+    $user = App\Models\User::forceCreate([
         'name' => trim($data['name']),
         'email' => trim($data['email']),
         'password' => Illuminate\Support\Facades\Hash::make($data['password']),
@@ -325,7 +325,7 @@ Route::patch('/panel-usuario/modulos', function (Illuminate\Http\Request $reques
             'rol_asignado' => $data['rol_asignado'],
             'email_restringido' => $data['email_restringido'] ?? null,
             'creado_por' => $request->user()->id,
-            'expira_en' => now()->addDays($data['dias_vigencia'] ?? 7),
+            'expira_en' => now()->addDays((int) ($data['dias_vigencia'] ?? 7)),
             'created_at' => now(),
             'updated_at' => now(),
         ]);
