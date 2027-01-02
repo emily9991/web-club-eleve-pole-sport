@@ -73,7 +73,10 @@
     @endif
 
     <p>Firma la autorización y envíala escaneada o en una foto legible a elevepoleclub@gmail.com, o entrégala a un directivo del club. La participación del menor queda pendiente hasta que el club confirme que la recibió.</p>
-    <p><a class="btn-club btn-club--primario" href="mailto:elevepoleclub@gmail.com?subject=Autorizacion%20menor%20de%20edad">Enviar por correo</a></p>
+    <p>
+      <a class="btn-club btn-club--primario" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=elevepoleclub%40gmail.com&amp;su=Autorizacion%20menor%20de%20edad" target="_blank" rel="noopener noreferrer">Enviar con Gmail</a>
+    </p>
+    <p>Recuerda adjuntar el documento firmado antes de enviar.</p>
   </article>
 
   <article class="legal-bloque">
