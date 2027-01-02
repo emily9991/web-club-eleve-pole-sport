@@ -557,3 +557,69 @@ html[data-tema="claro"] .encabezado__icono,
 html[data-tema="claro"] .encabezado__icono i {
   color: #ffffff;
 }
+
+/* ===== MODO CLARO: contraste ===== */
+html[data-tema="claro"] {
+  --bg-card: #ffffff;
+  --bg-card-alt: #f4fbfa;
+  --teal-texto: #006664;
+}
+/* La cabecera sigue oscura: conserva el turquesa claro */
+html[data-tema="claro"] .encabezado { --teal-texto: #48D1CC; }
+
+html[data-tema="claro"] a.btn-club--secundario,
+html[data-tema="claro"] button.btn-club--secundario,
+html[data-tema="claro"] a.btn-club--enlace,
+html[data-tema="claro"] button.btn-club--enlace {
+  background: #ffffff;
+  color: #006664;
+  border-color: #006664;
+}
+
+/* ===== MODO CLARO: tarjetas blancas ===== */
+html[data-tema="claro"] { --verde: #1e6b43; }
+
+html[data-tema="claro"] :is(.card-evento, .card-atleta, .jueces__tarjeta, .stats--tarjeta, .destacada,
+  .ficha__metrica, .ficha__seccion--caja, .galeria__tarjeta, .historia__tarjeta, .videos__tarjeta,
+  .disciplina-media, .artista, .artista__tarjeta, .tarjeta-club, .acceso-tarjeta) {
+  background: #ffffff;
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+
+/* Etiquetas */
+html[data-tema="claro"] .card-evento .card-evento__badge--info { background: #e6f5ec; border-color: #1e6b43; color: #1e6b43; }
+html[data-tema="claro"] .card-evento .card-evento__badge--cerrado { background: #fff3e0; border-color: #8a4b00; color: #8a4b00; }
+html[data-tema="claro"] :is(.card-atleta__categoria, .card-atleta__medalla) { background: #ffffff; }
+html[data-tema="claro"] .card-atleta__medalla { color: #8a4b00; }
+
+/* Botón "Ver disciplinas" */
+html[data-tema="claro"] .hero__cta--outline { background: #ffffff; color: #006664; border: 1px solid #006664; }
+
+/* Bloques que siguen oscuros */
+html[data-tema="claro"] :is(.unete, .pie) { --teal-texto: #48D1CC; --texto: #EAF2F0; --texto-suave: #A0B2B2; }
+
+/* Modo claro: filtros de galería */
+html[data-tema="claro"] .galeria__chip:not(.galeria__chip--activo) {
+  background: #ffffff;
+  color: #006664;
+  border-color: #006664;
+}
+
+/* Modo claro: nombre del evento en tarjetas de galería */
+html[data-tema="claro"] .galeria__item-label { color: #123537; }
+
+/* Modo claro: iconos de cabecera */
+html[data-tema="claro"] .encabezado .encabezado__icono,
+html[data-tema="claro"] .encabezado .encabezado__icono i { color: #006664; }
+
+/* Modo claro: campos iguales en todos los formularios */
+html[data-tema="claro"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="hidden"]), select, textarea) {
+  background: #e2f2ef;
+  color: #123537;
+  border: 2px solid #006664;
+}
+
+/* Modo claro: canales de contacto y etiqueta del inicio */
+html[data-tema="claro"] .contacto__canales { background: #ffffff; border: 1px solid var(--borde); }
+html[data-tema="claro"] .hero__etiqueta { background: #ffffff; color: #006664; border: 1px solid #006664; }
