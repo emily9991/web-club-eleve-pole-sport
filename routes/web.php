@@ -48,13 +48,6 @@ Route::view('/privacidad', 'privacidad')->name('privacidad');
 Route::view('/terminos-y-condiciones', 'terminos')->name('terminos');
 Route::view('/quienes-somos', 'quienes-somos')->name('quienes-somos');
 
-Route::post('/menores-de-edad/enviar', function (Illuminate\Http\Request $request) {
-    $data = $request->validate([
-        'documento_firmado' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png,txt', 'max:5120'],
-    ]);
-    $data['documento_firmado']->store('autorizaciones-menores');
-    return back()->with('estado_menores', 'Constancia recibida. Gracias por enviar la autorización firmada.');
-})->name('menores.enviar');
 Route::view('/acceso/usuario', 'acceso')->name('acceso.usuario');
 Route::view('/acceso/administrativo', 'acceso')->name('acceso.admin');
 

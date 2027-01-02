@@ -45,7 +45,7 @@
   <article class="legal-bloque">
     <h2>4. Formatos editables para llenar, firmar y enviar</h2>
     <p>
-      Descarga el PDF editable correspondiente, complétalo, fírmalo y haz clic en <strong>Enviar</strong> para remitir la constancia al club:
+      Descarga el PDF editable correspondiente, complétalo, fírmalo y envíalo al club como se indica más abajo:
     </p>
     <ul>
       <li>
@@ -72,21 +72,8 @@
       </ul>
     @endif
 
-    <form class="menores-form" action="{{ route('menores.enviar') }}" method="POST" enctype="multipart/form-data">
-      @csrf
-      <div class="menores-archivo">
-        <label class="btn-club btn-club--secundario" for="documento_firmado">Seleccionar archivo</label>
-        <input class="menores-archivo__input" id="documento_firmado" name="documento_firmado" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
-        <span class="menores-archivo__nombre" id="nombre-archivo-menores">Ningún archivo seleccionado</span>
-      </div>
-
-      <div class="menores-acciones">
-        <button class="btn-club btn-club--primario" type="submit">Enviar</button>
-        <a class="btn-club btn-club--enlace" href="mailto:{{ config('club.correo', 'elevepoleclub@gmail.com') }}?subject=Autorizaci%C3%B3n%20menor%20de%20edad%20firmada">
-          Enviar por correo
-        </a>
-      </div>
-    </form>
+    <p>Firma la autorización y envíala escaneada o en una foto legible a elevepoleclub@gmail.com, o entrégala a un directivo del club. La participación del menor queda pendiente hasta que el club confirme que la recibió.</p>
+    <p><a class="btn-club btn-club--primario" href="mailto:elevepoleclub@gmail.com?subject=Autorizacion%20menor%20de%20edad">Enviar por correo</a></p>
   </article>
 
   <article class="legal-bloque">
